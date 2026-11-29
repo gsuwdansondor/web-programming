@@ -129,8 +129,56 @@
         <ul id="list"></ul>
       </section>
     </main>
-    <script>
-      let tasks=[];const form=document.querySelector('#form'),input=document.querySelector('#task'),list=document.querySelector('#list');function draw(){list.innerHTML=tasks.map((t,i)=>`<li class="${t.done?'done':''}"><span>${t.text}</span><button type="button" data-i="${i}">${t.done?'Undo':'Done'}</button></li>`).join('')}form.onsubmit=e=>{e.preventDefault();tasks.push({text:input.value,done:false});input.value='';draw()}list.onclick=e=>{if(e.target.dataset.i){let i=+e.target.dataset.i;tasks[i].done=!tasks[i].done;draw()}}draw();
-    </script>
+    <script type="text/babel">
+    const { useState } = React;
+
+    function CounterWithHistory() {
+      const [count, setCount] = useState(0);
+      const [history, setHistory] = useState([0]);
+
+      const recordCount = (nextCount) => {
+        setCount(nextCount);
+        setHistory((prev) => [...prev, nextCount].slice(-5));
+      };
+
+      const handleIncrement = () => recordCount(count + 1);
+      const handleDecrement = () => recordCount(count - 1);
+      const handleReset = () => recordCount(0);
+
+      const handleUndo = () => {
+        if (history.length <= 1) return;
+        const previousCount = history[history.length - 2];
+        setCount(previousCount);
+        setHistory((prev) => prev.slice(0, -1));
+      };
+
+      return (
+        <main className="card">
+          <h2>Counter with History</h2>
+          <div className="counter-display">{count}</div>
+
+          <div className="btn-group">
+            <button onClick={handleIncrement}>+1</button>
+            <button onClick={handleDecrement}>-1</button>
+            <button className="secondary" onClick={handleReset}>Reset</button>
+            <button
+              className="undo"
+              onClick={handleUndo}
+              disabled={history.length <= 1}
+            >
+              Undo
+            </button>
+          </div>
+
+          <div className="history-box">
+            History: [{history.join(", ")}]
+          </div>
+        </main>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<CounterWithHistory />);
+  </script>
   </body>
 </html>
