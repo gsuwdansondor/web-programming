@@ -68,6 +68,11 @@
         display: block;
         margin: 10px 0;
       }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
       .product button {
         border: 1px solid var(--accent);
         border-radius: 999px;
@@ -78,6 +83,14 @@
         font-weight: 700;
         cursor: pointer;
       }
+      .product button.remove {
+        background: var(--pill);
+        color: var(--accent);
+      }
+      .product button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
       @media (max-width: 560px) {
         .products {
           grid-template-columns: 1fr;
@@ -87,7 +100,7 @@
   </head>
   <body>
     <main class="wrap">
-      <a class="back" href="./">← Week 12 Monday</a>
+      <a class="back" href="https://gsuwdansondor.github.io/web-programming">← Week 12 Monday</a>
       <p class="eyebrow">Homework / Shopping</p>
       <h1>Add / remove</h1>
       <section class="products" id="products"></section>
@@ -96,20 +109,39 @@
       const products = ["Headphones", "Keyboard", "Mouse"];
       let cart = [];
       const root = document.querySelector("#products");
+
       function draw() {
         root.innerHTML = products
-          .map(
-            (name, i) =>
-              `<article class="product"><span class="eyebrow">0${i + 1}</span><strong>${name}</strong><button data-i="${i}">${cart.includes(i) ? "Remove" : "Add"}</button></article>`,
-          )
+          .map((name, i) => {
+            const inCart = cart.includes(i);
+            return `
+              <article class="product">
+                <span class="eyebrow">0${i + 1}</span>
+                <strong>${name}</strong>
+                <div class="actions">
+                  <button type="button" data-i="${i}" data-action="add">Add</button>
+                  <button type="button" class="remove" data-i="${i}" data-action="remove" ${inCart ? "" : "disabled"}>Remove</button>
+                </div>
+              </article>
+            `;
+          })
           .join("");
       }
+
       root.onclick = (e) => {
-        let i = +e.target.dataset.i;
-        if (cart.includes(i)) cart = cart.filter((v) => v !== i);
-        else cart.push(i);
+        const btn = e.target.closest("button[data-i][data-action]");
+        if (!btn) return;
+        const i = Number(btn.dataset.i);
+        const action = btn.dataset.action;
+
+        if (action === "add" && !cart.includes(i)) {
+          cart.push(i);
+        } else if (action === "remove") {
+          cart = cart.filter((v) => v !== i);
+        }
         draw();
       };
+
       draw();
     </script>
   </body>
