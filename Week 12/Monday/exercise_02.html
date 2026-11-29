@@ -98,6 +98,10 @@
         background: var(--pill);
         border: 1px solid var(--border);
       }
+      li span {
+        cursor: pointer;
+        flex: 1;
+      }
       li.done span {
         text-decoration: line-through;
         color: var(--muted);
@@ -117,61 +121,66 @@
   </head>
   <body>
     <main class="wrap">
-      <a class="back" href="./">← Week 12 Monday</a>
+      <a class="back" href="https://gsuwdansondor.github.io/web-programming/">← Week 12 Monday</a>
       <p class="eyebrow">Exercise / State</p>
       <h1>Task list</h1>
       <section class="panel">
         <form id="form">
-          <input id="task" placeholder="Add a task" required /><button>
-            Add
-          </button>
+          <input id="task" placeholder="Add a task" required />
+          <button type="submit">Add</button>
         </form>
         <ul id="list"></ul>
       </section>
     </main>
-   <script>
-    let tasks = [];
-    const inputEl = document.getElementById("task-input");
-    const addBtn = document.getElementById("add-btn");
-    const listEl = document.getElementById("task-list");
 
-    function renderTasks() {
-      listEl.innerHTML = "";
-      tasks.forEach((task) => {
-        const li = document.createElement("li");
-        li.className = "task-item";
+    <script>
+      let tasks = [];
+      const formEl = document.getElementById("form");
+      const inputEl = document.getElementById("task");
+      const listEl = document.getElementById("list");
 
-        const textSpan = document.createElement("span");
-        textSpan.textContent = task.text;
+      function renderTasks() {
+        listEl.innerHTML = "";
+        tasks.forEach((task) => {
+          const li = document.createElement("li");
+          if (task.done) li.classList.add("done");
 
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.className = "remove-btn";
-        removeBtn.textContent = "✕";
-        removeBtn.addEventListener("click", () => {
-          tasks = tasks.filter((t) => t.id !== task.id);
-          renderTasks();
+          const textSpan = document.createElement("span");
+          textSpan.textContent = task.text;
+          textSpan.addEventListener("click", () => {
+            tasks = tasks.map((t) =>
+              t.id === task.id ? { ...t, done: !t.done } : t
+            );
+            renderTasks();
+          });
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.textContent = "✕";
+          removeBtn.addEventListener("click", () => {
+            tasks = tasks.filter((t) => t.id !== task.id);
+            renderTasks();
+          });
+
+          li.appendChild(textSpan);
+          li.appendChild(removeBtn);
+          listEl.appendChild(li);
         });
+      }
 
-        li.appendChild(textSpan);
-        li.appendChild(removeBtn);
-        listEl.appendChild(li);
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const trimmed = inputEl.value.trim();
+        if (!trimmed) return;
+
+        tasks = [
+          ...tasks,
+          { id: Date.now() + Math.random(), text: trimmed, done: false },
+        ];
+        inputEl.value = "";
+        inputEl.focus();
+        renderTasks();
       });
-    }
-
-    function addTask() {
-      const trimmed = inputEl.value.trim();
-      if (!trimmed) return;
-      tasks = [...tasks, { id: Date.now() + Math.random(), text: trimmed }];
-      inputEl.value = "";
-      inputEl.focus();
-      renderTasks();
-    }
-
-    addBtn.addEventListener("click", addTask);
-    inputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") addTask();
-    });
-  </script>
+    </script>
   </body>
 </html>
