@@ -65,21 +65,42 @@
         border-radius: 20px;
         padding: 24px;
         text-align: center;
+        box-shadow: 0 12px 32px -8px rgba(88, 28, 135, 0.08);
+      }
+      .team h2 {
+        font-size: 16px;
+        color: var(--muted);
       }
       .team strong {
         display: block;
         font-size: 60px;
         margin: 12px 0;
       }
-      .team button {
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+      button {
         border: 1px solid var(--accent);
         border-radius: 999px;
-        padding: 10px 16px;
+        padding: 10px 18px;
         background: var(--accent);
         color: white;
         font: inherit;
         font-weight: 700;
         cursor: pointer;
+      }
+      button.secondary {
+        background: var(--pill);
+        color: var(--accent);
+      }
+      .total {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--muted);
       }
       .reset {
         display: block;
@@ -92,30 +113,73 @@
   </head>
   <body>
     <main class="wrap">
-      <a class="back" href="./">← Week 12 Monday</a>
+      <a class="back" href="index.html">← Task page</a>
       <p class="eyebrow">Exercise / State</p>
       <h1>Score board</h1>
-      <section class="board" id="board"></section>
+
+      <section class="board">
+        <div class="team">
+          <h2>Player 1</h2>
+          <strong id="p1-score">0</strong>
+          <div class="controls">
+            <button id="p1-dec" class="secondary" type="button">−</button>
+            <button id="p1-inc" type="button">+</button>
+          </div>
+        </div>
+
+        <div class="team">
+          <h2>Player 2</h2>
+          <strong id="p2-score">0</strong>
+          <div class="controls">
+            <button id="p2-dec" class="secondary" type="button">−</button>
+            <button id="p2-inc" type="button">+</button>
+          </div>
+        </div>
+      </section>
+
+      <p id="total-label" class="total">Total: 0</p>
+      <button id="reset-btn" class="reset" type="button">Reset</button>
     </main>
+
     <script>
-      let scores = { Red: 0, Blue: 0 };
-      const board = document.querySelector("#board");
-      function draw() {
-        board.innerHTML =
-          Object.entries(scores)
-            .map(
-              ([name, score]) =>
-                `<article class="team"><span class="eyebrow">${name} team</span><strong>${score}</strong><button data-team="${name}">+ Point</button></article>`,
-            )
-            .join("") +
-          `<button class="reset" data-team="reset" style="grid-column:1/-1">Reset score</button>`;
+      let p1 = 0;
+      let p2 = 0;
+
+      const p1Score = document.getElementById("p1-score");
+      const p2Score = document.getElementById("p2-score");
+      const totalLabel = document.getElementById("total-label");
+
+      function updateScores() {
+        p1Score.textContent = p1;
+        p2Score.textContent = p2;
+        totalLabel.textContent = `Total: ${p1 + p2}`;
       }
-      board.onclick = (e) => {
-        if (e.target.dataset.team === "reset") scores = { Red: 0, Blue: 0 };
-        else if (e.target.dataset.team) scores[e.target.dataset.team]++;
-        draw();
-      };
-      draw();
+
+      document.getElementById("p1-inc").addEventListener("click", () => {
+        p1 += 1;
+        updateScores();
+      });
+
+      document.getElementById("p1-dec").addEventListener("click", () => {
+        p1 -= 1;
+        updateScores();
+      });
+
+      document.getElementById("p2-inc").addEventListener("click", () => {
+        p2 += 1;
+        updateScores();
+      });
+
+      document.getElementById("p2-dec").addEventListener("click", () => {
+        p2 -= 1;
+        updateScores();
+      });
+
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        p1 = 0;
+        p2 = 0;
+        updateScores();
+      });
     </script>
   </body>
 </html>
