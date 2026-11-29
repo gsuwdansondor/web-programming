@@ -1,4 +1,208 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 12 Monday | Web Programming</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
-:root{--bg:#faf7f8;--card:#fff;--border:#eadff2;--header:#f6effa;--text:#240c38;--muted:#5c3778;--accent:#7e22ce;--accent2:#a21caf;--pill:#fcf9fe}*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);min-height:100vh;background:var(--bg);background-image:radial-gradient(at 15% 0%,#f3e8ff 0px,transparent 45%),radial-gradient(at 85% 5%,#fae8ff 0px,transparent 45%);padding:52px 20px}.wrap{max-width:740px;margin:auto}.profile{display:flex;align-items:center;gap:20px;padding:32px;background:var(--card);border:1px solid var(--border);border-radius:26px}.avatar{width:82px;height:82px;border-radius:22px;display:grid;place-items:center;font-size:28px;font-weight:800;background:linear-gradient(135deg,#6b21a8,#a21caf);color:#fff}.who{flex:1}.who h1{font-size:26px}.who p{color:var(--muted);margin-top:6px}.back{display:inline-block;margin:22px 0 12px;color:var(--accent);text-decoration:none;font-weight:700}.section{font-size:19px;font-weight:800;margin:26px 4px 12px}.week{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:12px}.week-head{padding:16px 22px;background:var(--header);border-bottom:1px solid var(--border);font-weight:800}.tasks{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:18px}.tasks a{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--pill);border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:600}.tasks a:hover{background:linear-gradient(135deg,#6b21a8,#86198f);color:#fff;transform:translateY(-2px)}.tasks a span{color:var(--accent)}.tasks a:hover span{color:#fff}@media(max-width:560px){.tasks{grid-template-columns:1fr}}
-</style></head><body><main class="wrap"><section class="profile"><div class="avatar">GS</div><div class="who"><h1>Week 12 — Monday</h1><p>JavaScript state practice</p></div></section><a class="back" href="../../index.html">← Back to homework hub</a><h2 class="section">Exercises</h2><section class="week"><div class="week-head">Fundamentals</div><ul class="tasks"><li><a href="exercise_01_toggle_detail.html">Campus notice <span>→</span></a></li><li><a href="exercise_02_task_list.html">Task list <span>→</span></a></li><li><a href="exercise_03_score_board.html">Score board <span>→</span></a></li><li><a href="exercise_04_shopping_cart_counter.html">Shopping counter <span>→</span></a></li><li><a href="exercise_05_counter_with_history.html">Counter history <span>→</span></a></li></ul></section><h2 class="section">Homework</h2><section class="week"><div class="week-head">Shopping practice</div><ul class="tasks"><li><a href="homework_01_product_list.html">Product list <span>→</span></a></li><li><a href="homework_02_add_remove_buttons.html">Add / remove <span>→</span></a></li><li><a href="homework_03_cart_sidebar.html">Cart sidebar <span>→</span></a></li><li><a href="homework_04_quantity_controls.html">Quantity controls <span>→</span></a></li><li><a href="homework_05_shopping_cart_component.html">Shopping cart <span>→</span></a></li><li><a href="homework_06_submission.html">Submission <span>→</span></a></li></ul></section></main></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Week 12 Monday | Web Programming</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #faf7f8;
+        --card: #fff;
+        --border: #eadff2;
+        --header: #f6effa;
+        --text: #240c38;
+        --muted: #5c3778;
+        --accent: #7e22ce;
+        --accent2: #a21caf;
+        --pill: #fcf9fe;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        background: var(--bg);
+        background-image:
+          radial-gradient(at 15% 0%, #f3e8ff 0px, transparent 45%),
+          radial-gradient(at 85% 5%, #fae8ff 0px, transparent 45%);
+        padding: 52px 20px;
+      }
+      .wrap {
+        max-width: 740px;
+        margin: auto;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 32px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+      }
+      .avatar {
+        width: 82px;
+        height: 82px;
+        border-radius: 22px;
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6b21a8, #a21caf);
+        color: #fff;
+      }
+      .who {
+        flex: 1;
+      }
+      .who h1 {
+        font-size: 26px;
+      }
+      .who p {
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .back {
+        display: inline-block;
+        margin: 22px 0 12px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .section {
+        font-size: 19px;
+        font-weight: 800;
+        margin: 26px 4px 12px;
+      }
+      .week {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+      .week-head {
+        padding: 16px 22px;
+        background: var(--header);
+        border-bottom: 1px solid var(--border);
+        font-weight: 800;
+      }
+      .tasks {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 18px;
+      }
+      .tasks a {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--pill);
+        border: 1px solid var(--border);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .tasks a:hover {
+        background: linear-gradient(135deg, #6b21a8, #86198f);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+      .tasks a span {
+        color: var(--accent);
+      }
+      .tasks a:hover span {
+        color: #fff;
+      }
+      @media (max-width: 560px) {
+        .tasks {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="profile">
+        <div class="avatar">GS</div>
+        <div class="who">
+          <h1>Week 12 — Monday</h1>
+          <p>JavaScript state practice</p>
+        </div>
+      </section>
+      <a class="back" href="../../index.html">← Back to homework hub</a>
+      <h2 class="section">Exercises</h2>
+      <section class="week">
+        <div class="week-head">Fundamentals</div>
+        <ul class="tasks">
+          <li>
+            <a href="exercise_01_toggle_detail.html"
+              >Campus notice <span>→</span></a
+            >
+          </li>
+          <li>
+            <a href="exercise_02_task_list.html">Task list <span>→</span></a>
+          </li>
+          <li>
+            <a href="exercise_03_score_board.html"
+              >Score board <span>→</span></a
+            >
+          </li>
+          <li>
+            <a href="exercise_04_shopping_cart_counter.html"
+              >Shopping counter <span>→</span></a
+            >
+          </li>
+          <li>
+            <a href="exercise_05_counter_with_history.html"
+              >Counter history <span>→</span></a
+            >
+          </li>
+        </ul>
+      </section>
+      <h2 class="section">Homework</h2>
+      <section class="week">
+        <div class="week-head">Shopping practice</div>
+        <ul class="tasks">
+          <li>
+            <a href="homework_01_product_list.html"
+              >Product list <span>→</span></a
+            >
+          </li>
+          <li>
+            <a href="homework_02_add_remove_buttons.html"
+              >Add / remove <span>→</span></a
+            >
+          </li>
+          <li>
+            <a href="homework_03_cart_sidebar.html"
+              >Cart sidebar <span>→</span></a
+            >
+          </li>
+          <li>
+            <a href="homework_04_quantity_controls.html"
+              >Quantity controls <span>→</span></a
+            >
+          </li>
+          <li>
+            <a href="homework_05_shopping_cart_component.html"
+              >Shopping cart <span>→</span></a
+            >
+          </li>
+          <li>
+            <a href="homework_06_submission.html">Submission <span>→</span></a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
