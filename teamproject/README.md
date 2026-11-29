@@ -17,7 +17,6 @@ A mismatch resets the streak. Peek shows cards for one second and deducts 50 poi
 - style.css: responsive layout and card states.
 - engine.mjs: plain game data and rules, independent of the browser.
 - game.mjs: buttons, rendering, and timers.
-- [Blackout](blackout/): a separate three-stage campaign.
 - engine.test.mjs: rule checks. Run node --test teamproject/engine.test.mjs from the repository root.
 
 ### Follow one turn
