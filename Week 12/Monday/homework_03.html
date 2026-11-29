@@ -69,6 +69,15 @@
         padding: 12px 0;
         border-bottom: 1px solid var(--border);
       }
+      .product:last-child {
+        border-bottom: none;
+      }
+      .product span {
+        display: block;
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 2px;
+      }
       button {
         border: 1px solid var(--accent);
         border-radius: 999px;
@@ -84,8 +93,23 @@
         margin-top: 12px;
       }
       .cart li {
+        display: flex;
+        justify-content: space-between;
         padding: 8px 0;
         color: var(--muted);
+        border-bottom: 1px solid var(--border);
+      }
+      .cart li:last-child {
+        border-bottom: none;
+      }
+      .total {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 2px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        color: var(--text);
       }
       @media (max-width: 620px) {
         .layout {
@@ -104,29 +128,56 @@
         <aside class="cart">
           <span class="eyebrow">Your cart</span>
           <ul id="cart"></ul>
+          <div class="total">
+            <span>Total</span>
+            <strong id="total">$0.00</strong>
+          </div>
         </aside>
       </section>
     </main>
     <script>
-      const products = ["Headphones", "Keyboard", "Mouse"];
+      const products = [
+        { name: "Headphones", price: 89 },
+        { name: "Keyboard", price: 75 },
+        { name: "Mouse", price: 45 },
+      ];
       let cart = [];
+
       function draw() {
         document.querySelector("#products").innerHTML = products
           .map(
-            (name, i) =>
-              `<div class="product"><strong>${name}</strong><button data-i="${i}">Add</button></div>`,
+            (item, i) => `
+              <div class="product">
+                <div>
+                  <strong>${item.name}</strong>
+                  <span>$${item.price.toFixed(2)}</span>
+                </div>
+                <button type="button" data-i="${i}">Add</button>
+              </div>
+            `,
           )
           .join("");
+
         document.querySelector("#cart").innerHTML = cart.length
-          ? cart.map((i) => `<li>${products[i]}</li>`).join("")
-          : "<li>No items yet</li>";
+          ? cart
+              .map((i) => {
+                const item = products[i];
+                return `<li><span>${item.name}</span><span>$${item.price.toFixed(2)}</span></li>`;
+              })
+              .join("")
+          : "<li><span>No items yet</span><span></span></li>";
+
+        const total = cart.reduce((sum, i) => sum + products[i].price, 0);
+        document.querySelector("#total").textContent = `$${total.toFixed(2)}`;
       }
+
       document.querySelector("#products").onclick = (e) => {
-        if (e.target.dataset.i) {
-          cart.push(+e.target.dataset.i);
-          draw();
-        }
+        const btn = e.target.closest("button[data-i]");
+        if (!btn) return;
+        cart.push(Number(btn.dataset.i));
+        draw();
       };
+
       draw();
     </script>
   </body>
