@@ -129,56 +129,49 @@
         <ul id="list"></ul>
       </section>
     </main>
-    <script type="text/babel">
-    const { useState } = React;
+   <script>
+    let tasks = [];
+    const inputEl = document.getElementById("task-input");
+    const addBtn = document.getElementById("add-btn");
+    const listEl = document.getElementById("task-list");
 
-    function CounterWithHistory() {
-      const [count, setCount] = useState(0);
-      const [history, setHistory] = useState([0]);
+    function renderTasks() {
+      listEl.innerHTML = "";
+      tasks.forEach((task) => {
+        const li = document.createElement("li");
+        li.className = "task-item";
 
-      const recordCount = (nextCount) => {
-        setCount(nextCount);
-        setHistory((prev) => [...prev, nextCount].slice(-5));
-      };
+        const textSpan = document.createElement("span");
+        textSpan.textContent = task.text;
 
-      const handleIncrement = () => recordCount(count + 1);
-      const handleDecrement = () => recordCount(count - 1);
-      const handleReset = () => recordCount(0);
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "remove-btn";
+        removeBtn.textContent = "✕";
+        removeBtn.addEventListener("click", () => {
+          tasks = tasks.filter((t) => t.id !== task.id);
+          renderTasks();
+        });
 
-      const handleUndo = () => {
-        if (history.length <= 1) return;
-        const previousCount = history[history.length - 2];
-        setCount(previousCount);
-        setHistory((prev) => prev.slice(0, -1));
-      };
-
-      return (
-        <main className="card">
-          <h2>Counter with History</h2>
-          <div className="counter-display">{count}</div>
-
-          <div className="btn-group">
-            <button onClick={handleIncrement}>+1</button>
-            <button onClick={handleDecrement}>-1</button>
-            <button className="secondary" onClick={handleReset}>Reset</button>
-            <button
-              className="undo"
-              onClick={handleUndo}
-              disabled={history.length <= 1}
-            >
-              Undo
-            </button>
-          </div>
-
-          <div className="history-box">
-            History: [{history.join(", ")}]
-          </div>
-        </main>
-      );
+        li.appendChild(textSpan);
+        li.appendChild(removeBtn);
+        listEl.appendChild(li);
+      });
     }
 
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<CounterWithHistory />);
+    function addTask() {
+      const trimmed = inputEl.value.trim();
+      if (!trimmed) return;
+      tasks = [...tasks, { id: Date.now() + Math.random(), text: trimmed }];
+      inputEl.value = "";
+      inputEl.focus();
+      renderTasks();
+    }
+
+    addBtn.addEventListener("click", addTask);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addTask();
+    });
   </script>
   </body>
 </html>
