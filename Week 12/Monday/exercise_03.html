@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Score Board | Week 12 Monday</title>
+    <style>
+      :root {
+        --bg: #faf7f8;
+        --card: #fff;
+        --border: #eadff2;
+        --text: #240c38;
+        --muted: #5c3778;
+        --accent: #7e22ce;
+        --accent2: #a21caf;
+        --pill: #fcf9fe;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        background: var(--bg);
+        background-image:
+          radial-gradient(at 15% 0%, #f3e8ff 0px, transparent 45%),
+          radial-gradient(at 85% 5%, #fae8ff 0px, transparent 45%);
+        padding: 52px 20px;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: auto;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      h1 {
+        font-size: clamp(32px, 7vw, 54px);
+        letter-spacing: -0.04em;
+        margin-bottom: 24px;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .team {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+        text-align: center;
+      }
+      .team strong {
+        display: block;
+        font-size: 60px;
+        margin: 12px 0;
+      }
+      .team button {
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 10px 16px;
+        background: var(--accent);
+        color: white;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .reset {
+        display: block;
+        margin: 16px auto 0;
+        border: 1px solid var(--border);
+        background: white;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="./">← Week 12 Monday</a>
+      <p class="eyebrow">Exercise / State</p>
+      <h1>Score board</h1>
+      <section class="board" id="board"></section>
+    </main>
+    <script>
+      let scores = { Red: 0, Blue: 0 };
+      const board = document.querySelector("#board");
+      function draw() {
+        board.innerHTML =
+          Object.entries(scores)
+            .map(
+              ([name, score]) =>
+                `<article class="team"><span class="eyebrow">${name} team</span><strong>${score}</strong><button data-team="${name}">+ Point</button></article>`,
+            )
+            .join("") +
+          `<button class="reset" data-team="reset" style="grid-column:1/-1">Reset score</button>`;
+      }
+      board.onclick = (e) => {
+        if (e.target.dataset.team === "reset") scores = { Red: 0, Blue: 0 };
+        else if (e.target.dataset.team) scores[e.target.dataset.team]++;
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>
