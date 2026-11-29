@@ -53,6 +53,44 @@
         letter-spacing: -0.04em;
         margin-bottom: 24px;
       }
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 7px 14px;
+        background: var(--card);
+        color: var(--muted);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .filter-btn.active {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+      }
+      .cart-summary {
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+      }
       .products {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -63,14 +101,33 @@
         border: 1px solid var(--border);
         border-radius: 20px;
         padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
       }
       .product strong {
         display: block;
         font-size: 22px;
-        margin: 10px 0;
+        margin: 8px 0 4px;
       }
       .product span {
         color: var(--muted);
+        font-weight: 600;
+      }
+      .add-btn {
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+        padding: 9px 14px;
+        background: var(--accent);
+        color: white;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .add-btn:hover {
+        opacity: 0.92;
       }
       @media (max-width: 560px) {
         .products {
@@ -81,23 +138,108 @@
   </head>
   <body>
     <main class="wrap">
-      <a class="back" href="./">← Week 12 Monday</a>
+      <a class="back" href="https://gsuwdansondor.github.io/web-programming/">← Week 12 Monday</a>
       <p class="eyebrow">Homework / Shopping</p>
       <h1>Products</h1>
+
+      <div class="toolbar">
+        <div class="filters" id="filters"></div>
+        <div class="cart-summary" id="cart-summary">Cart: 0 items ($0)</div>
+      </div>
+
       <section class="products" id="products"></section>
     </main>
+
     <script>
-      const products = [
-        ["Headphones", "$89"],
-        ["Keyboard", "$75"],
-        ["Mouse", "$45"],
+      const catalog = [
+        { id: 1, name: "Headphones", price: 89, category: "Audio" },
+        { id: 2, name: "Keyboard", price: 75, category: "Desk" },
+        { id: 3, name: "Mouse", price: 45, category: "Desk" },
       ];
-      document.querySelector("#products").innerHTML = products
-        .map(
-          ([name, price], i) =>
-            `<article class="product"><span class="eyebrow">0${i + 1}</span><strong>${name}</strong><span>${price}</span></article>`,
-        )
-        .join("");
+
+      function createStore(initialState, onChange) {
+        let state = initialState;
+        return {
+          getState: () => state,
+          setState(updater) {
+            state = typeof updater === "function" ? updater(state) : { ...state, ...updater };
+            onChange(state);
+          },
+        };
+      }
+
+      const filtersEl = document.querySelector("#filters");
+      const productsEl = document.querySelector("#products");
+      const cartSummaryEl = document.querySelector("#cart-summary");
+
+      const store = createStore(
+        {
+          selectedCategory: "All",
+          cart: {}, // { [productId]: quantity }
+        },
+        render
+      );
+
+      function render(state) {
+        const categories = ["All", ...new Set(catalog.map((p) => p.category))];
+
+        filtersEl.innerHTML = "";
+        categories.forEach((category) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `filter-btn ${state.selectedCategory === category ? "active" : ""}`;
+          btn.textContent = category;
+          btn.addEventListener("click", () => {
+            store.setState({ selectedCategory: category });
+          });
+          filtersEl.appendChild(btn);
+        });
+
+        const visibleProducts =
+          state.selectedCategory === "All"
+            ? catalog
+            : catalog.filter((p) => p.category === state.selectedCategory);
+
+        productsEl.innerHTML = "";
+        visibleProducts.forEach((product, i) => {
+          const article = document.createElement("article");
+          article.className = "product";
+
+          const qtyInCart = state.cart[product.id] || 0;
+          article.innerHTML = `
+            <div>
+              <span class="eyebrow">0${i + 1} · ${product.category}</span>
+              <strong>${product.name}</strong>
+              <span>$${product.price}</span>
+            </div>
+            <button type="button" class="add-btn">
+              Add to Cart${qtyInCart > 0 ? ` (${qtyInCart})` : ""}
+            </button>
+          `;
+
+          article.querySelector(".add-btn").addEventListener("click", () => {
+            store.setState((prev) => ({
+              ...prev,
+              cart: {
+                ...prev.cart,
+                [product.id]: (prev.cart[product.id] || 0) + 1,
+              },
+            }));
+          });
+
+          productsEl.appendChild(article);
+        });
+
+        const totalItems = Object.values(state.cart).reduce((sum, n) => sum + n, 0);
+        const totalPrice = catalog.reduce(
+          (sum, p) => sum + p.price * (state.cart[p.id] || 0),
+          0
+        );
+        cartSummaryEl.textContent = `Cart: ${totalItems} ${totalItems === 1 ? "item" : "items"} ($${totalPrice})`;
+      }
+
+      // Initial render
+      render(store.getState());
     </script>
   </body>
 </html>
