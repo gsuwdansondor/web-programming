@@ -1,6 +1,111 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopping Cart Component | Week 12 Monday</title><style>
-:root{--bg:#faf7f8;--card:#fff;--border:#eadff2;--text:#240c38;--muted:#5c3778;--accent:#7e22ce;--pill:#fcf9fe}*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);min-height:100vh;background:var(--bg);padding:52px 20px}.wrap{max-width:760px;margin:auto}.back{display:inline-block;margin-bottom:24px;color:var(--accent);text-decoration:none;font-weight:700}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}h1{font-size:clamp(32px,7vw,54px);letter-spacing:-.04em;margin-bottom:24px}.cart{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px}.line{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}.line button{width:38px;height:38px;border-radius:50%;border:1px solid var(--accent);background:var(--accent);color:white;font-size:18px;cursor:pointer}.line strong{min-width:24px;text-align:center}.total{display:flex;justify-content:flex-end;margin-top:18px;font-size:20px}
-</style></head><body><main class="wrap"><a class="back" href="./">← Week 12 Monday</a><p class="eyebrow">Homework / Shopping</p><h1>Shopping cart</h1><section class="cart" id="cart"></section></main><script>
-let item={name:'Wireless headphones',price:89,qty:1};const root=document.querySelector('#cart');function draw(){root.innerHTML=`<div class="line"><div><span class="eyebrow">$${item.price} each</span><h2>${item.name}</h2></div><div><button data-action="minus">−</button> <strong>${item.qty}</strong> <button data-action="plus">+</button></div><strong>$${item.price*item.qty}</strong></div><div class="total"><strong>Total: $${item.price*item.qty}</strong></div>`}root.onclick=e=>{if(e.target.dataset.action==='plus')item.qty++;if(e.target.dataset.action==='minus')item.qty=Math.max(0,item.qty-1);draw()};draw();
-</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shopping Cart Component | Week 12 Monday</title>
+    <style>
+      :root {
+        --bg: #faf7f8;
+        --card: #fff;
+        --border: #eadff2;
+        --text: #240c38;
+        --muted: #5c3778;
+        --accent: #7e22ce;
+        --pill: #fcf9fe;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        background: var(--bg);
+        padding: 52px 20px;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: auto;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 24px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      h1 {
+        font-size: clamp(32px, 7vw, 54px);
+        letter-spacing: -0.04em;
+        margin-bottom: 24px;
+      }
+      .cart {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .line button {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .line strong {
+        min-width: 24px;
+        text-align: center;
+      }
+      .total {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 18px;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="./">← Week 12 Monday</a>
+      <p class="eyebrow">Homework / Shopping</p>
+      <h1>Shopping cart</h1>
+      <section class="cart" id="cart"></section>
+    </main>
+    <script>
+      let item = { name: "Wireless headphones", price: 89, qty: 1 };
+      const root = document.querySelector("#cart");
+      function draw() {
+        root.innerHTML = `<div class="line"><div><span class="eyebrow">$${item.price} each</span><h2>${item.name}</h2></div><div><button data-action="minus">−</button> <strong>${item.qty}</strong> <button data-action="plus">+</button></div><strong>$${item.price * item.qty}</strong></div><div class="total"><strong>Total: $${item.price * item.qty}</strong></div>`;
+      }
+      root.onclick = (e) => {
+        if (e.target.dataset.action === "plus") item.qty++;
+        if (e.target.dataset.action === "minus")
+          item.qty = Math.max(0, item.qty - 1);
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>
