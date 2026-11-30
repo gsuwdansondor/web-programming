@@ -1,1 +1,515 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Discovery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #faf8fc;
+      --card: #ffffff;
+      --card-border: #e4d5ed;
+      --text: #2b123d;
+      --muted: #59366e;
+      --accent: #7020b5;
+      --accent-hover: #57158f;
+      --pill-bg: #f1e6fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background:
+        radial-gradient(circle at 10% 5%, #f1e6fa 0, transparent 35%),
+        radial-gradient(circle at 90% 20%, #f9eafa 0, transparent 30%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 52px 20px 88px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .header {
+      text-align: center;
+      padding: 48px 25px;
+      margin-bottom: 30px;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      background: linear-gradient(135deg, #eee1f8, #faf1fc, #f7e8f5);
+      box-shadow: 0 8px 25px rgba(70, 25, 100, 0.07);
+    }
+
+    .header h1 {
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: #35104f;
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      color: #59366e;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .header-line {
+      width: 55px;
+      height: 4px;
+      border-radius: 10px;
+      margin: 22px auto 0;
+      background: linear-gradient(90deg, #7020b5, #a21caf);
+    }
+
+    .search-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 18px rgba(36, 12, 56, 0.05);
+    }
+
+    .search-card label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .search-form {
+      display: flex;
+      gap: 14px;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .search-input-wrapper {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-form input {
+      width: 100%;
+      min-height: 54px;
+      padding: 15px 18px;
+      border: 1.5px solid #cbb5db;
+      border-radius: 12px;
+      outline: none;
+      font-family: inherit;
+      font-size: 15px;
+      color: #2b123d;
+      background: #fdfbff;
+      transition: 0.25s ease;
+    }
+
+    .search-form input::placeholder {
+      color: #65536f;
+      opacity: 1;
+    }
+
+    .search-form input:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(112, 32, 181, 0.15);
+      background: white;
+    }
+
+    .search-form button {
+      min-height: 54px;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(112, 32, 181, 0.2);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .search-form button:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(87, 21, 143, 0.25);
+    }
+
+    .search-form button:focus-visible {
+      outline: 3px solid #35104f;
+      outline-offset: 3px;
+    }
+
+    .search-form button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin: 18px 0;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .status-success {
+      color: #166534;
+    }
+
+    .status-error {
+      color: #b42318;
+    }
+
+    .status-loading {
+      color: #57158f;
+    }
+
+    .results-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 30px 0 18px;
+    }
+
+    .results-heading h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .book-card {
+      background: white;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 17px;
+      box-shadow: 0 4px 12px rgba(36, 12, 56, 0.05);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .book-card:hover {
+      transform: translateY(-5px);
+      border-color: #a879ca;
+      box-shadow: 0 12px 25px rgba(112, 32, 181, 0.13);
+    }
+
+    .book-cover {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      background: #f4edf9;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      padding: 10px;
+    }
+
+    .book-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      color: #35104f;
+    }
+
+    .book-author {
+      font-size: 13px;
+      color: #59366e;
+      margin-bottom: 7px;
+      line-height: 1.5;
+    }
+
+    .book-year {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #57158f;
+      background: var(--pill-bg);
+      padding: 6px 10px;
+      border-radius: 20px;
+      margin-top: 5px;
+    }
+
+    .skeleton {
+      background: linear-gradient(
+        90deg,
+        #eee5f4 25%,
+        #faf6fc 50%,
+        #eee5f4 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 10px;
+    }
+
+    .skeleton-cover {
+      width: 100%;
+      height: 210px;
+      margin-bottom: 15px;
+    }
+
+    .skeleton-line {
+      height: 13px;
+      margin-bottom: 10px;
+    }
+
+    .skeleton-line.short {
+      width: 60%;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 7px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 25px 15px 60px;
+      }
+
+      .header {
+        padding: 35px 18px;
+      }
+
+      .search-card {
+        padding: 22px;
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .book-cover,
+      .skeleton-cover {
+        height: 170px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .search-form {
+        flex-direction: column;
+      }
+
+      .search-form button {
+        width: 100%;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header">
+      <h1>Book Discovery</h1>
+      <p>Find your next favourite read.</p>
+      <div class="header-line"></div>
+    </header>
+
+    <section class="search-card">
+      <form class="search-form" id="searchForm">
+        <div class="search-input-wrapper">
+          <label for="searchInput">What would you like to read?</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by book title, author, or topic..."
+          >
+        </div>
+
+        <button type="submit" id="searchBtn">
+          Search Books
+        </button>
+      </form>
+    </section>
+
+    <div id="status" aria-live="polite"></div>
+
+    <section>
+      <div class="results-heading">
+        <h2>Explore Books</h2>
+      </div>
+
+      <div class="results-grid" id="resultsGrid"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("searchForm");
+    const input = document.getElementById("searchInput");
+    const status = document.getElementById("status");
+    const grid = document.getElementById("resultsGrid");
+    const button = document.getElementById("searchBtn");
+
+    function setStatus(type, msg) {
+      status.className = type ? "status-" + type : "";
+      status.textContent = msg;
+    }
+
+    function showSkeletons() {
+      grid.innerHTML = "";
+
+      for (let i = 0; i < 6; i++) {
+        const skeleton = document.createElement("div");
+        skeleton.className = "book-card";
+
+        skeleton.innerHTML = `
+          <div class="skeleton skeleton-cover"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+        `;
+
+        grid.appendChild(skeleton);
+      }
+    }
+
+    function renderResults(books) {
+      grid.innerHTML = "";
+
+      books.forEach(book => {
+        const card = document.createElement("div");
+        card.className = "book-card";
+
+        const cover = book.cover_i
+          ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
+          : "";
+
+        const title = book.title || "Unknown Title";
+        const author = book.author_name
+          ? book.author_name[0]
+          : "Unknown Author";
+        const year = book.first_publish_year || "Year unavailable";
+
+        card.innerHTML = `
+          <img
+            class="book-cover"
+            src="${cover || "https://placehold.co/200x280/f3e8ff/7e22ce?text=No+Cover"}"
+            alt="${title} cover"
+            loading="lazy"
+          >
+
+          <h3 class="book-title">${title}</h3>
+          <p class="book-author">By ${author}</p>
+          <span class="book-year">${year}</span>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    async function searchBooks(query) {
+      button.disabled = true;
+      button.innerHTML = '<span class="spinner"></span>Searching...';
+
+      setStatus("loading", "Searching for books...");
+      showSkeletons();
+
+      try {
+        const res = await fetch(
+          "https://openlibrary.org/search.json?q=" +
+          encodeURIComponent(query) +
+          "&limit=12"
+        );
+
+        if (!res.ok) {
+          throw new Error("Something went wrong. Please try again.");
+        }
+
+        const data = await res.json();
+        const books = data.docs;
+
+        if (!books || books.length === 0) {
+          grid.innerHTML = "";
+          setStatus("error", "No books found. Try another search.");
+          return;
+        }
+
+        setStatus("success", `Found ${books.length} books!`);
+        renderResults(books);
+
+      } catch (error) {
+        grid.innerHTML = "";
+        setStatus("error", error.message);
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Search Books";
+      }
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const query = input.value.trim();
+
+      if (query) {
+        searchBooks(query);
+      }
+    });
+  </script>
+
+</body>
+</html>
