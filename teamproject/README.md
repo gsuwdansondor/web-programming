@@ -67,3 +67,7 @@ Open these pages through GitHub Pages for the rendered version. The presentation
 Speaking assignments are suggestions, not verified implementation contributions. Complete the report's contribution table before submitting.
 
 Validation on 26 October 2026: all six existing engine tests passed with Node's test runner (zero failures). Browser and manual checks are separate from these engine tests.
+
+## Online Duel
+
+Open [Live Duel](online.html) and share the room link with a second player. See the [backend guide](backend/README.md) for the Convex service and the local SQLite demo.

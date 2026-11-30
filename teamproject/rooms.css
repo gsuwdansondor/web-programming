@@ -1,0 +1,117 @@
+.rooms-intro {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+}
+
+.connection {
+  color: #ffabbb;
+  font-weight: 650;
+}
+
+.online-panel {
+  max-width: 900px;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.online-panel label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 650;
+}
+
+.online-panel input, .online-panel select {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--paper);
+  font: inherit;
+}
+
+#nickname { max-width: 32ch; }
+.field-note { margin-top: 5px; font-size: .9rem; }
+
+.room-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.room-actions button { margin-top: 10px; }
+.room-heading, .share-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.share-line input { width: auto; flex: 1 1 220px; }
+.secondary-button {
+  min-height: 44px;
+  background: var(--background);
+  border-color: var(--line);
+  color: var(--paper);
+}
+.secondary-button:hover { background: #432430; color: var(--paper); }
+
+.duel-score {
+  padding: 0;
+  margin-block: 22px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+}
+.duel-score li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--background);
+  overflow-wrap: anywhere;
+}
+.duel-score li[data-active="true"] { border-color: var(--accent); }
+.duel-score strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.turn, .room-message { color: var(--paper); font-weight: 650; }
+.room-message:empty { display: none; }
+.online-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 9px);
+}
+.online-board[data-columns="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.online-board button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  aspect-ratio: 1.15;
+  padding: 0;
+  background: #361d2a;
+  border-color: var(--line);
+  color: var(--accent);
+  font: 750 clamp(1.25rem, 5vw, 2.6rem)/1 var(--display);
+}
+.online-board button[data-state="open"] { color: #321623; background: #ffbdc8; }
+.online-board button[data-state="matched"] { color: #c5f3db; background: #244237; border-color: #4c8a74; }
+.online-board button[aria-disabled="true"], button:disabled { cursor: default; }
+.results { margin-top: 20px; }
+.results-table { overflow: auto; }
+.results-table th { white-space: nowrap; }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 540px) {
+  .room-actions { grid-template-columns: 1fr; gap: 8px; }
+  .duel-score strong { width: 100%; }
+}
