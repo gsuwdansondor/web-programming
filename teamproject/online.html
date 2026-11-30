@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play a two-player Memory Match duel in a shared room.">
+  <title>Memory Match | Live Duel</title>
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="rooms.css">
+  <link rel="stylesheet" href="online.css">
+  <script defer src="https://unpkg.com/convex@1.51.0/dist/browser.bundle.js"></script>
+  <script type="module" src="online.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="https://sudip09-sys.github.io/WebProgramming/teamproject/arcade.html"><span aria-hidden="true">✦</span> Memory Match Arcade</a>
+    <nav aria-label="Online play">
+      <a href="#results">Recent matches</a>
+      <a href="backend/README.md">Backend source</a>
+    </nav>
+  </header>
+  <main id="main" class="subpage">
+    <div class="rooms-intro">
+      <h1>Live duel</h1>
+      <p>Share an invite to play from two devices. Match a pair to keep your turn.</p>
+      <p class="connection" id="connection" role="status">Checking connection…</p>
+    </div>
+
+    <section class="online-panel" id="lobby" aria-labelledby="lobby-title">
+      <h2 id="lobby-title">Find a game</h2>
+      <form id="room-form">
+        <label for="nickname">Nickname</label>
+        <input id="nickname" name="nickname" required maxlength="24" autocomplete="nickname" aria-describedby="nickname-note">
+        <p class="field-note" id="nickname-note">Use a nickname you’re happy to show in recent matches.</p>
+        <div class="room-actions">
+          <div id="create-room-options">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty" name="difficulty">
+              <option value="easy">Easy · 6 pairs</option>
+              <option value="medium" selected>Medium · 8 pairs</option>
+              <option value="hard">Hard · 12 pairs</option>
+            </select>
+            <button id="create-room" value="create">Create room</button>
+          </div>
+          <div>
+            <label for="room-code">Room code</label>
+            <input id="room-code" name="code" maxlength="6" spellcheck="false" autocapitalize="characters">
+            <button id="join-room" value="join">Join room</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="online-panel" id="online-room" aria-labelledby="room-heading" hidden>
+      <div class="room-heading">
+        <h2 id="room-heading" tabindex="-1">Room <span id="active-code"></span></h2>
+        <button type="button" class="secondary-button" id="leave-room">Back to lobby</button>
+      </div>
+      <div id="invite">
+        <label for="invite-link">Invite a player</label>
+        <div class="share-line">
+          <input id="invite-link" readonly>
+          <button type="button" class="secondary-button" id="copy-invite">Copy link</button>
+        </div>
+      </div>
+      <p class="round-indicator" id="round-indicator"></p>
+      <ol class="duel-score" id="duel-score" aria-label="Score"></ol>
+      <p class="turn" id="turn" role="status"></p>
+      <div id="online-board" class="online-board" aria-label="Memory cards" role="group" hidden></div>
+      <div class="rematch-bar" id="rematch-bar" hidden>
+        <button id="rematch" type="button">Ready for a rematch</button>
+        <span role="status" id="rematch-status"></span>
+      </div>
+      <section class="activity" aria-labelledby="activity-title">
+        <h3 id="activity-title">Match feed</h3>
+        <ol id="match-feed" aria-live="polite"></ol>
+      </section>
+    </section>
+
+    <p id="room-message" class="room-message" role="status"></p>
+
+    <section id="results" class="online-panel results" aria-labelledby="results-heading">
+      <div class="room-heading">
+        <h2 id="results-heading">Recent matches</h2>
+        <button type="button" class="secondary-button" id="refresh-results">Refresh</button>
+      </div>
+      <p id="results-status" role="status">Loading matches…</p>
+      <div class="results-table" id="results-table" hidden>
+        <table>
+          <thead><tr><th scope="col">Players</th><th scope="col">Pairs</th><th scope="col">Difficulty</th><th scope="col">Moves</th><th scope="col">Round</th></tr></thead>
+          <tbody id="result-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

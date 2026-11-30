@@ -3,7 +3,7 @@ export const levels = {
   medium: { pairs: 8, time: 100, hints: 2, columns: 4 },
   hard: { pairs: 12, time: 90, hints: 1, columns: 6 },
 };
-export function create(level = 'medium', mode = 'timed') {
+export function create(level = 'medium', mode = 'timed', random = Math.random) {
   const config = levels[level];
   const icons = ['☀', '☾', '★', '◆', '♣', '♥', '♫', '✿', '⚡', '☂', '☕', '⚓'];
   const cards = icons.slice(0, config.pairs).flatMap((symbol) => [
@@ -11,7 +11,7 @@ export function create(level = 'medium', mode = 'timed') {
     { symbol, matched: false },
   ]);
   for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(random() * (i + 1));
     [cards[i], cards[j]] = [cards[j], cards[i]];
   }
   return {
