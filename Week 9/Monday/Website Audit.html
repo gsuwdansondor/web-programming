@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Accessibility Audit Report — Web Development Homework Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f8;
+      --card: #ffffff;
+      --card-border: #eadff2;
+      --header-bg: #f6effa;
+      --text: #240c38;
+      --muted: #5c3778;
+      --accent: #7e22ce;
+      --accent-secondary: #a21caf;
+      --pill-bg: #fcf9fe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: var(--bg);
+      background-image:
+        radial-gradient(at 15% 0%, #f3e8ff 0px, transparent 45%),
+        radial-gradient(at 85% 5%, #fae8ff 0px, transparent 45%);
+      padding: 48px 20px 80px;
+    }
+
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: 0 12px 32px -8px rgba(88, 28, 135, 0.08);
+    }
+
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+
+    .badge-id {
+      background: var(--header-bg);
+      color: var(--accent);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    h1, h2, h3 {
+      color: var(--text);
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .score-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .score-before {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .score-after {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 12px 0 20px;
+    }
+
+    @media (max-width: 640px) {
+      .code-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .code-box {
+      background: #1e1b2e;
+      color: #e2e8f0;
+      border: 1px solid var(--card-border);
+      padding: 14px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+    }
+
+    .code-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #c4b0ff;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .screenshot-box {
+      border: 1px dashed var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      background: var(--pill-bg);
+      margin-top: 16px;
+    }
+
+    .screenshot-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .nav-back {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.15s;
+    }
+    .nav-back:hover {
+      text-decoration: underline;
+      color: var(--accent-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section>
+      <a class="nav-back" href="index.html">&larr; Back to Homework Hub</a>
+      <div class="profile-header">
+        <div>
+          <span class="eyebrow">WEB PROGRAMMING / PORTFOLIO AUDIT</span>
+          <h1>Accessibility Audit Report</h1>
+          <p class="subtitle">Web Development Homework Hub — Portfolio</p>
+        </div>
+        <div style="text-align: right;">
+          <strong style="color:var(--text);">GANBOLD SUVDANSONDOR</strong><br>
+          <span class="badge-id">ID: 202637613</span>
+        </div>
+      </div>
+      <p>This report documents our Chrome Lighthouse accessibility audit, identified contrast and structural issues, exact code fixes, and final improved score for our web portfolio hub.</p>
+    </section>
+
+    <section>
+      <span class="eyebrow">01 / BASELINE AUDIT</span>
+      <h2>Before Audit (Initial Score &amp; Issues)</h2>
+      <div class="score-badge score-before">Accessibility Score: 95 / 100</div>
+      <p>Running an initial Chrome Lighthouse accessibility audit on our portfolio hub flagged the following items:</p>
+      <ul>
+        <li><strong>Background and foreground colors do not have a sufficient contrast ratio:</strong> Certain muted secondary text color values against dark card backgrounds failed WCAG contrast requirements.</li>
+        <li><strong>ARIA attributes &amp; Landmark roles:</strong> Interactive accordion buttons lacked explicit keyboard focus indicators or robust screen-reader labels.</li>
+        <li><strong>Interactive Controls:</strong> Some icon links and list elements needed clearer focus states and target attributes for optimal navigation.</li>
+      </ul>
+
+      <div class="screenshot-box">
+        <p class="code-title" style="color:var(--muted);">Before Audit Screenshot (Score: 95)</p>
+        <img src="B4 Audit.png" alt="Lighthouse Accessibility audit showing score of 95 with contrast warning">
+      </div>
+    </section>
+
+    <section>
+      <span class="eyebrow">02 / IMPLEMENTATION</span>
+      <h2>Steps 2 &amp; 3: What Has Been Changed (Code Fixes)</h2>
+      <p>I implemented 3 key accessibility and design improvements across our CSS and HTML:</p>
+
+      <h3>1. Improved Color Contrast Ratio</h3>
+      <p>Updated the CSS variables for `--muted` and card borders to ensure high contrast against background surfaces, satisfying WCAG AA standards.</p>
+      <div class="code-grid">
+        <div>
+          <div class="code-title">Before</div>
+          <div class="code-box"><pre>--muted: #a78bfa;
+--card: #2c125e;</pre></div>
+        </div>
+        <div>
+          <div class="code-title">After</div>
+          <div class="code-box"><pre>--muted: #5c3778;
+--card: #ffffff;</pre></div>
+        </div>
+      </div>
+
+      <h3>2. Enhanced Keyboard Focus States</h3>
+      <p>Added clear outlines and interactive focus-visible states to accordion buttons and task links for screen-reader and keyboard users.</p>
+      <div class="code-grid">
+        <div>
+          <div class="code-title">Before</div>
+          <div class="code-box"><pre>.tasks a:hover {
+  background: rgba(255,255,255,0.1);
+}</pre></div>
+        </div>
+        <div>
+          <div class="code-title">After</div>
+          <div class="code-box"><pre>.tasks a:hover, .tasks a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}</pre></div>
+        </div>
+      </div>
+
+      <h3>3. Expanded ARIA Expanded Attributes</h3>
+      <p>Ensured dynamic state updates are properly mapped via `aria-expanded` attributes on collapsible week headers.</p>
+      <div class="code-grid">
+        <div>
+          <div class="code-title">Before</div>
+          <div class="code-box"><pre>&lt;button class="week-head"&gt;
+  <span>Week 1</span>
+&lt;/button&gt;</pre></div>
+        </div>
+        <div>
+          <div class="code-title">After</div>
+          <div class="code-box"><pre>&lt;button class="week-head" aria-expanded="true"&gt;
+  <span>Week 1</span>
+&lt;/button&gt;</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="eyebrow">03 / VERIFICATION</span>
+      <h2>After Audit &amp; Submission</h2>
+      <div class="score-badge score-after">Accessibility Score: 100 / 100</div>
+      <p>After deploying the optimized styles and accessibility attributes, we re-ran Lighthouse and achieved a perfect <strong>100 Accessibility score</strong>[cite: 3].</p>
+
+      <div class="screenshot-box">
+        <p class="code-title" style="color:var(--muted);">After Audit Screenshot (Score: 100)</p>
+        <img src="After Audit.png" alt="Lighthouse Accessibility audit showing score of 100">
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
