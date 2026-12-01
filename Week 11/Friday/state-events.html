@@ -3,20 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0f19" />
+    <meta name="theme-color" content="#faf7f8" />
     <title>State &amp; Events Lab | Week 11-2</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        color-scheme: dark;
-        --bg: #0b0f19;
-        --panel: #121b2b;
-        --panel2: #172033;
-        --line: #2a3750;
-        --text: #f8fafc;
-        --muted: #a7b3c5;
-        --blue: #38bdf8;
-        --green: #7ee0bd;
-        --red: #fda4af;
+        color-scheme: light;
+        --bg: #faf7f8;
+        --panel: #ffffff;
+        --panel2: #fcf9fe;
+        --line: #eadff2;
+        --text: #240c38;
+        --muted: #5c3778;
+        --accent: #7e22ce;
+        --accent-secondary: #a21caf;
+        --green: #166534;
+        --green-bg: #f0fdf4;
+        --red: #9f1239;
+        --header-bg: #f6effa;
       }
       * {
         box-sizing: border-box;
@@ -24,13 +31,14 @@
       body {
         margin: 0;
         min-height: 100vh;
-        padding: 26px 18px;
-        background:
-          radial-gradient(ellipse at 12% 0%, #12334a, transparent 36%),
-          var(--bg);
+        padding: 32px 20px;
+        background: var(--bg);
+        background-image:
+          radial-gradient(at 15% 0%, #f3e8ff 0px, transparent 45%),
+          radial-gradient(at 85% 5%, #fae8ff 0px, transparent 45%);
         color: var(--text);
         font:
-          16px/1.55 Inter,
+          16px/1.6 "Plus Jakarta Sans",
           system-ui,
           sans-serif;
       }
@@ -39,10 +47,12 @@
         margin: auto;
       }
       a {
-        color: var(--blue);
+        color: var(--accent);
         text-decoration: none;
+        font-weight: 600;
       }
       a:hover {
+        color: var(--accent-secondary);
         text-decoration: underline;
       }
       .back {
@@ -50,43 +60,56 @@
         margin-bottom: 18px;
       }
       .eyebrow {
-        color: var(--blue);
+        color: var(--accent);
         font-weight: 700;
         font-size: 0.76rem;
         letter-spacing: 0.14em;
+        text-transform: uppercase;
       }
       h1 {
         font-size: clamp(2rem, 7vw, 3.5rem);
         line-height: 1.05;
         margin: 0.25em 0;
+        color: var(--text);
       }
       .intro {
         color: var(--muted);
         max-width: 700px;
+        font-weight: 500;
       }
       .grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-        gap: 14px;
+        gap: 16px;
         margin-top: 24px;
       }
       .exercise {
-        padding: 19px;
+        padding: 24px;
         background: var(--panel);
         border: 1px solid var(--line);
-        border-radius: 14px;
+        border-radius: 20px;
+        box-shadow: 0 4px 16px -4px rgba(88, 28, 135, 0.05);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .exercise:hover {
+        border-color: #d8b4fe;
+        box-shadow: 0 10px 24px -6px rgba(88, 28, 135, 0.1);
       }
       .exercise h2 {
         font-size: 1.08rem;
         margin: 0 0 5px;
+        color: var(--text);
       }
       .exercise p {
         color: var(--muted);
-        margin: 6px 0 12px;
+        margin: 6px 0 16px;
         font-size: 0.92rem;
+        font-weight: 500;
       }
       .number {
-        color: var(--blue);
+        color: var(--accent-secondary);
         font-size: 0.72rem;
         letter-spacing: 0.12em;
         font-weight: 700;
@@ -102,60 +125,77 @@
         text-align: center;
         font-size: 1.4rem;
         font-weight: 750;
+        color: var(--accent);
       }
       .button,
       button {
-        background: #0369a1;
+        background: linear-gradient(135deg, #6b21a8 0%, #86198f 100%);
         color: white;
         border: 0;
-        border-radius: 8px;
-        padding: 9px 13px;
+        border-radius: 12px;
+        padding: 10px 16px;
         font: inherit;
+        font-weight: 600;
         cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px -2px rgba(134, 25, 143, 0.3);
       }
       .button:hover,
       button:hover {
-        background: #0284c7;
+        opacity: 0.95;
+        transform: translateY(-1px);
       }
       .secondary {
-        background: var(--panel2);
-        border: 1px solid var(--line);
-        color: var(--text);
+        background: var(--panel2) !important;
+        border: 1px solid var(--line) !important;
+        color: var(--text) !important;
+        box-shadow: none !important;
+      }
+      .secondary:hover {
+        background: var(--header-bg) !important;
+        border-color: #d8b4fe !important;
       }
       input,
       select {
         width: 100%;
-        background: #0b1220;
+        background: var(--panel2);
         border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 10px 12px;
+        border-radius: 12px;
+        padding: 11px 14px;
         color: var(--text);
         font: inherit;
+        font-weight: 500;
       }
       input:focus,
-      select:focus,
-      button:focus-visible,
-      a:focus-visible {
-        outline: 2px solid var(--blue);
-        outline-offset: 2px;
+      select:focus {
+        border-color: var(--accent);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.12);
       }
       .field {
         display: grid;
         gap: 7px;
         margin: 10px 0;
       }
+      .field label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text);
+      }
       .output {
         min-height: 24px;
         color: var(--green);
-        margin-top: 9px !important;
+        margin-top: 12px !important;
+        font-weight: 600;
       }
       .list {
         padding-left: 20px;
         margin: 10px 0;
       }
       .list li {
-        padding: 5px 0;
+        padding: 6px 0;
         color: var(--text);
+        font-weight: 500;
       }
       .list li.done {
         text-decoration: line-through;
@@ -163,17 +203,18 @@
       }
       .list button {
         margin-left: 8px;
-        padding: 4px 8px;
+        padding: 6px 12px;
         font-size: 0.82rem;
+        box-shadow: none;
       }
       .hint {
         font-size: 0.82rem !important;
         color: var(--muted);
       }
       footer {
-        margin-top: 26px;
+        margin-top: 32px;
         border-top: 1px solid var(--line);
-        padding: 18px 0;
+        padding: 20px 0;
         color: var(--muted);
         font-size: 0.88rem;
       }
