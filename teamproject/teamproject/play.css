@@ -1,0 +1,40 @@
+.game-screen {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px) 0;
+  min-height: 65vh;
+}
+.game-screen > h2 {
+  font-size: clamp(40px, 8vw, 76px);
+  margin: 20px 0 22px;
+  line-height: .98;
+}
+.back-link { display: inline-block; padding: 8px 0; color: var(--muted); }
+.mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 14px; }
+.mode-card {
+  display: grid; align-content: start; gap: 8px;
+  padding: clamp(18px, 3vw, 28px); min-height: 124px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+}
+.mode-card strong { color: var(--text); font: 700 30px/1 var(--display); }
+.mode-card span, .field-note { color: var(--muted); }
+.mode-card.featured { background: linear-gradient(130deg, #401721, #1c1218); border-color: #853447; }
+.mode-card:hover, .mode-card:focus-visible { border-color: #ff7281; }
+.setup-form { max-width: 540px; padding: clamp(18px, 3vw, 30px); }
+.setup-form select, .setup-form input { max-width: 100%; }
+.setup-form button { margin-top: 16px; }
+.local-name { margin-top: 24px; }
+.round-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+#local-round { max-width: 760px; padding: clamp(12px, 3vw, 28px); }
+#live-stage { --paper: var(--text); --accent: #ff8293; --background: #151116; }
+#live-stage .online-panel { margin-inline: 0; }
+#live-stage .connection { margin: 0 0 20px; font-size: .9rem; }
+#live-stage .online-board { max-width: 600px; }
+#live-stage .online-board button { width: 100%; margin: 0; }
+#live-stage input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#nickname, #room-code { display: block; }
+#scores #records { display: grid; gap: 16px; }
+#records > section { overflow-x: auto; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+.game-screen table { border-collapse: collapse; text-align: left; width: 100%; }
+.game-screen th, .game-screen td { padding: 8px; border-bottom: 1px solid var(--line); }
+.game-screen summary { cursor: pointer; }

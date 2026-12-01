@@ -1,0 +1,13 @@
+.round-indicator { margin: 16px 0 0; color: var(--muted); font-size: .82rem; font-weight: 700; letter-spacing: .065em; text-transform: uppercase; }
+.connection[data-online="true"] { color: #b6edcd; }
+.rematch-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding-top: 16px; }
+.rematch-bar span { color: var(--muted); font-size: .92rem; }
+.activity { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
+.activity h3 { font-size: 1.9rem; }
+.activity ol { list-style: none; padding: 0; margin: 9px 0 0; display: grid; gap: 5px; }
+.activity li { display: grid; grid-template-columns: 8px 1fr; gap: 8px; align-items: baseline; padding: 4px 0; color: var(--muted); overflow-wrap: anywhere; }
+.activity li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+.activity li[data-kind="match"] { color: #c1efd4; }
+.activity li[data-kind="match"]::before { background: #83d8b5; }
+.activity li[data-kind="finish"] { color: var(--paper); font-weight: 700; }
+.online-board button[data-state="open"]:focus-visible { outline-offset: 2px; }

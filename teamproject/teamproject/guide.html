@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Play · Memory Match Arcade</title>
+  <link rel="stylesheet" href="arcade.css">
+  <script type="module" src="arcade.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="arcade.html"><span aria-hidden="true">✦</span> Memory Match Arcade</a>
+    <nav aria-label="Arcade"><a href="arcade.html#games">Games</a><a href="records.html">Records</a><a href="guide.html" aria-current="page">How to play</a><a href="arcade.html#team">Team</a></nav>
+  </header>
+  <main id="main" class="subpage">
+    <h1>How to play</h1>
+    <section class="tutorial">
+      <h2>Find two matching cards</h2>
+      <p>Pick a card, then pick another. Matching cards stay face up. A miss gives you a moment to remember where both cards were.</p>
+      <div id="tutorial-board" class="tutorial-board" role="group" aria-label="Practice cards"></div>
+      <p id="tutorial-status" role="status">Find both pairs on this four-card board.</p>
+      <button id="tutorial-reset" type="button">Reset tutorial</button>
+    </section>
+    <section class="section">
+      <h2>Choose your challenge</h2>
+      <dl><dt>Timed</dt><dd>Clear the board before time runs out. Each difficulty has its own clock.</dd>
+      <dt>Practice</dt><dd>Play without a time limit.</dd>
+      <dt>Two-player duel</dt><dd>Take turns on one device. A match keeps your turn. A miss passes it.</dd>
+      <dt>Daily Challenge</dt><dd>Clear eight pairs in 100 seconds. The deck is shared worldwide for that UTC date, and Peek is disabled.</dd></dl>
+      <p>A match starts at 100 points. Each consecutive match adds 25, up to 200 per pair. In regular rounds, Peek reveals the board for one second and costs up to 50 points.</p>
+      <p>Use Tab to move between controls and Enter or Space to reveal a card.</p>
+      <a class="action" href="index.html?mode=practice#play">Start a practice round ↗</a>
+    </section>
+  </main>
+  <footer>Gachon University · Web Programming</footer>
+</body>
+</html>
