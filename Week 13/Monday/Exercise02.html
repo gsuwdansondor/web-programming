@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Form | Week 13 Monday</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="index.html">← Week 13 Monday home</a>
+      <p class="eyebrow">EXERCISE 02 / VALIDATION</p>
+      <h1>Contact form</h1>
+      <p class="lead">
+        All three fields are required. Correct each field to clear its inline
+        error, then submit to see the confirmation state.
+      </p>
+      <section class="demo">
+        <form id="contact" novalidate>
+          <div class="field">
+            <label for="name">Name</label
+            ><input
+              class="control"
+              id="name"
+              name="name"
+              autocomplete="name"
+              aria-describedby="name-error"
+            />
+            <p class="error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label
+            ><input
+              class="control"
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              aria-describedby="email-error"
+            />
+            <p class="error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="message">Message</label
+            ><textarea
+              class="control"
+              id="message"
+              name="message"
+              rows="4"
+              aria-describedby="message-error"
+            ></textarea>
+            <p class="error" id="message-error" aria-live="polite"></p>
+          </div>
+          <button type="submit">Send message</button>
+        </form>
+        <div id="thanks" class="success" role="status" hidden></div>
+        <button id="again" type="button" class="secondary" hidden>
+          Send another
+        </button>
+      </section>
+      <footer>Week 13 Monday · Form validation</footer>
+    </main>
+    <script>
+      const form = document.querySelector("#contact");
+      const fields = ["name", "email", "message"];
+      const thanks = document.querySelector("#thanks");
+      const again = document.querySelector("#again");
+      form.addEventListener("input", (event) => {
+        if (!fields.includes(event.target.name)) return;
+        document.querySelector(`#${event.target.name}-error`).textContent = "";
+        event.target.removeAttribute("aria-invalid");
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        const errors = {};
+        if (!data.name.trim()) errors.name = "Name is required.";
+        if (!data.email.trim()) errors.email = "Email is required.";
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim()))
+          errors.email = "Enter a valid email address.";
+        if (!data.message.trim()) errors.message = "Message is required.";
+        fields.forEach((name) => {
+          document.querySelector(`#${name}-error`).textContent =
+            errors[name] || "";
+          form.elements[name].toggleAttribute(
+            "aria-invalid",
+            Boolean(errors[name]),
+          );
+        });
+        if (Object.keys(errors).length) {
+          form.elements[Object.keys(errors)[0]].focus();
+          return;
+        }
+        form.hidden = true;
+        thanks.textContent = `Thank you, ${data.name.trim()}! Your message is ready. This demo does not send data to a server.`;
+        thanks.hidden = false;
+        again.hidden = false;
+      });
+      again.addEventListener("click", () => {
+        form.reset();
+        form.hidden = false;
+        thanks.hidden = true;
+        again.hidden = true;
+        form.elements.name.focus();
+      });
+    </script>
+  </body>
+</html>
