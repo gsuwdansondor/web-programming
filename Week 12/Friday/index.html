@@ -1,2 +1,191 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#faf7f8"><title>Week 12 Friday | Practice Studio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><main class="wrap"><header class="top"><a class="brand" href="../../">GANBOLD SUVDANSONDOR <span>/ PRACTICE</span></a><nav><a href="../../">Portfolio home</a><a href="#exercises">Exercises</a><a href="#homework">Homework</a></nav></header><section class="hero"><p class="eyebrow">WEB PROGRAMMING · WEEK 12</p><h1>EFFECTS &amp;<br><span>WEATHER LAB</span></h1><p class="intro">React effect lifecycle exercises and weather-app homework, now in this repository with a shared portfolio-inspired theme.</p></section><h2 class="section-title" id="exercises">Exercises</h2><section class="grid"><article class="card"><span class="num">01 / LIFECYCLE</span><h2>Mount and cleanup</h2><p>Mount a listener, then clean it up.</p><a class="button" href="exercise_01_effect_mount_cleanup.html">Open exercise ↗</a></article><article class="card"><span class="num">02 / DEPENDENCIES</span><h2>Dependency patterns</h2><p>Compare effect dependency patterns.</p><a class="button" href="exercise_02_dependency_patterns.html">Open exercise ↗</a></article><article class="card"><span class="num">03 / FETCH</span><h2>Fetch on mount</h2><p>Load data and handle loading states.</p><a class="button" href="exercise_03_fetch_on_mount.html">Open exercise ↗</a></article><article class="card"><span class="num">04 / ASYNC</span><h2>Async effect</h2><p>Fetch asynchronous data safely.</p><a class="button" href="exercise_04_async_effect.html">Open exercise ↗</a></article><article class="card"><span class="num">05 / CLEANUP</span><h2>Timer cleanup</h2><p>Start and stop a live clock interval.</p><a class="button" href="exercise_05_timer_cleanup.html">Open exercise ↗</a></article><article class="card"><span class="num">06 / ABORT</span><h2>AbortController</h2><p>Cancel a previous in-flight request.</p><a class="button" href="exercise_06_abort_controller.html">Open exercise ↗</a></article><article class="card"><span class="num">07 / GITHUB API</span><h2>GitHub lookup</h2><p>Look up a GitHub user profile.</p><a class="button" href="exercise_07_github_lookup.html">Open exercise ↗</a></article><article class="card"><span class="num">08 / RACE CONDITIONS</span><h2>Race condition</h2><p>Compare async response ordering.</p><a class="button" href="exercise_08_race_condition.html">Open exercise ↗</a></article><article class="card"><span class="num">09 / STORAGE</span><h2>Local storage</h2><p>Save a theme choice in this browser.</p><a class="button" href="exercise_09_local_storage.html">Open exercise ↗</a></article><article class="card"><span class="num">10 / DOCUMENT</span><h2>Document title</h2><p>Synchronize the tab title with state.</p><a class="button" href="exercise_10_document_title.html">Open exercise ↗</a></article><article class="card"><span class="num">11 / EFFECT LOOP</span><h2>Infinite loop</h2><p>Explore guarded and fixed update patterns.</p><a class="button" href="exercise_11_infinite_loop.html">Open exercise ↗</a></article><article class="card"><span class="num">12 / DERIVED STATE</span><h2>Derived values</h2><p>Compute values directly from inputs.</p><a class="button" href="exercise_12_derived_values.html">Open exercise ↗</a></article><article class="card"><span class="num">13 / DEBOUNCE</span><h2>GitHub profile search</h2><p>Debounce input and cancel stale searches.</p><a class="button" href="exercise_13_github_profile.html">Open exercise ↗</a></article></section><h2 class="section-title" id="homework">Weather homework</h2><section class="grid"><article class="card"><span class="num">01 / STARTER</span><h2>Weather starter</h2><p>Fetch current weather from coordinates.</p><a class="button" href="homework_01_weather_starter.html">Open homework ↗</a></article><article class="card"><span class="num">02 / CITY SEARCH</span><h2>City search</h2><p>Geocode a city and load its weather.</p><a class="button" href="homework_02_city_search.html">Open homework ↗</a></article><article class="card"><span class="num">03 / WEATHER CODES</span><h2>Weather descriptions</h2><p>Map weather codes to descriptions.</p><a class="button" href="homework_03_weather_codes.html">Open homework ↗</a></article><article class="card"><span class="num">04 / GEOLOCATION</span><h2>Geolocation</h2><p>Use your browser location for weather.</p><a class="button" href="homework_04_geolocation.html">Open homework ↗</a></article><article class="card"><span class="num">05 / COMPLETE PROJECT</span><h2>Weather dashboard</h2><p>Search a city or coordinates and view a forecast.</p><a class="button" href="homework_05_weather_dashboard.html">Open homework ↗</a></article></section><footer><span>Ganbold Suvdansondor · Week 12 Friday</span><a href="../../">Back to Web Programming ↗</a></footer></main></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf7f8" />
+    <title>Week 12 Friday | Practice Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <a class="brand" href="../../"
+          >GANBOLD SUVDANSONDOR <span>/ PRACTICE</span></a
+        >
+        <nav>
+          <a href="https://gsuwdansondor.github.io/portfolio/">Portfolio home</a><a href="#exercises">Exercises</a
+          ><a href="#homework">Homework</a>
+        </nav>
+      </header>
+      <section class="hero">
+        <p class="eyebrow">WEB PROGRAMMING · WEEK 12</p>
+        <h1>EFFECTS &amp;<br /><span>WEATHER LAB</span></h1>
+        <p class="intro">
+          React effect lifecycle exercises and weather-app homework, now in this
+          repository with a shared portfolio-inspired theme.
+        </p>
+      </section>
+      <h2 class="section-title" id="exercises">Exercises</h2>
+      <section class="grid">
+        <article class="card">
+          <span class="num">01 / LIFECYCLE</span>
+          <h2>Mount and cleanup</h2>
+          <p>Mount a listener, then clean it up.</p>
+          <a class="button" href="effect_mount_cleanup.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">02 / DEPENDENCIES</span>
+          <h2>Dependency patterns</h2>
+          <p>Compare effect dependency patterns.</p>
+          <a class="button" href="dependency_patterns.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">03 / FETCH</span>
+          <h2>Fetch on mount</h2>
+          <p>Load data and handle loading states.</p>
+          <a class="button" href="fetch_on_mount.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">04 / ASYNC</span>
+          <h2>Async effect</h2>
+          <p>Fetch asynchronous data safely.</p>
+          <a class="button" href="async_effect.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">05 / CLEANUP</span>
+          <h2>Timer cleanup</h2>
+          <p>Start and stop a live clock interval.</p>
+          <a class="button" href="timer_cleanup.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">06 / ABORT</span>
+          <h2>AbortController</h2>
+          <p>Cancel a previous in-flight request.</p>
+          <a class="button" href="abort_controller.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">07 / GITHUB API</span>
+          <h2>GitHub lookup</h2>
+          <p>Look up a GitHub user profile.</p>
+          <a class="button" href="github_lookup.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">08 / RACE CONDITIONS</span>
+          <h2>Race condition</h2>
+          <p>Compare async response ordering.</p>
+          <a class="button" href="race_condition.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">09 / STORAGE</span>
+          <h2>Local storage</h2>
+          <p>Save a theme choice in this browser.</p>
+          <a class="button" href="local_storage.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">10 / DOCUMENT</span>
+          <h2>Document title</h2>
+          <p>Synchronize the tab title with state.</p>
+          <a class="button" href="document_title.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">11 / EFFECT LOOP</span>
+          <h2>Infinite loop</h2>
+          <p>Explore guarded and fixed update patterns.</p>
+          <a class="button" href="infinite_loop.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">12 / DERIVED STATE</span>
+          <h2>Derived values</h2>
+          <p>Compute values directly from inputs.</p>
+          <a class="button" href="derived_values.html"
+            >Open exercise ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">13 / DEBOUNCE</span>
+          <h2>GitHub profile search</h2>
+          <p>Debounce input and cancel stale searches.</p>
+          <a class="button" href="github_profile.html"
+            >Open exercise ↗</a
+          >
+        </article>
+      </section>
+      <h2 class="section-title" id="homework">Weather homework</h2>
+      <section class="grid">
+        <article class="card">
+          <span class="num">01 / STARTER</span>
+          <h2>Weather starter</h2>
+          <p>Fetch current weather from coordinates.</p>
+          <a class="button" href="weather_starter.html"
+            >Open homework ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">02 / CITY SEARCH</span>
+          <h2>City search</h2>
+          <p>Geocode a city and load its weather.</p>
+          <a class="button" href="city.html"
+            >Open homework ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">03 / WEATHER CODES</span>
+          <h2>Weather descriptions</h2>
+          <p>Map weather codes to descriptions.</p>
+          <a class="button" href="weather_codes.html"
+            >Open homework ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">04 / GEOLOCATION</span>
+          <h2>Geolocation</h2>
+          <p>Use your browser location for weather.</p>
+          <a class="button" href="geolocation.html"
+            >Open homework ↗</a
+          >
+        </article>
+        <article class="card">
+          <span class="num">05 / COMPLETE PROJECT</span>
+          <h2>Weather dashboard</h2>
+          <p>Search a city or coordinates and view a forecast.</p>
+          <a class="button" href="weather_dashboard.html"
+            >Open homework ↗</a
+          >
+        </article>
+      </section>
+      <footer>
+        <span>Ganbold Suvdansondor · Week 12 Friday</span
+        ><a href="https://gsuwdansondor.github.io/web-programming/">Back to Web Programming ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
