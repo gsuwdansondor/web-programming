@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f19" />
+    <title>State &amp; Events Lab | Week 11-2</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f19;
+        --panel: #121b2b;
+        --panel2: #172033;
+        --line: #2a3750;
+        --text: #f8fafc;
+        --muted: #a7b3c5;
+        --blue: #38bdf8;
+        --green: #7ee0bd;
+        --red: #fda4af;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 26px 18px;
+        background:
+          radial-gradient(ellipse at 12% 0%, #12334a, transparent 36%),
+          var(--bg);
+        color: var(--text);
+        font:
+          16px/1.55 Inter,
+          system-ui,
+          sans-serif;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: auto;
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 18px;
+      }
+      .eyebrow {
+        color: var(--blue);
+        font-weight: 700;
+        font-size: 0.76rem;
+        letter-spacing: 0.14em;
+      }
+      h1 {
+        font-size: clamp(2rem, 7vw, 3.5rem);
+        line-height: 1.05;
+        margin: 0.25em 0;
+      }
+      .intro {
+        color: var(--muted);
+        max-width: 700px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .exercise {
+        padding: 19px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .exercise h2 {
+        font-size: 1.08rem;
+        margin: 0 0 5px;
+      }
+      .exercise p {
+        color: var(--muted);
+        margin: 6px 0 12px;
+        font-size: 0.92rem;
+      }
+      .number {
+        color: var(--blue);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .count {
+        min-width: 50px;
+        text-align: center;
+        font-size: 1.4rem;
+        font-weight: 750;
+      }
+      .button,
+      button {
+        background: #0369a1;
+        color: white;
+        border: 0;
+        border-radius: 8px;
+        padding: 9px 13px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .button:hover,
+      button:hover {
+        background: #0284c7;
+      }
+      .secondary {
+        background: var(--panel2);
+        border: 1px solid var(--line);
+        color: var(--text);
+      }
+      input,
+      select {
+        width: 100%;
+        background: #0b1220;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: var(--text);
+        font: inherit;
+      }
+      input:focus,
+      select:focus,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .field {
+        display: grid;
+        gap: 7px;
+        margin: 10px 0;
+      }
+      .output {
+        min-height: 24px;
+        color: var(--green);
+        margin-top: 9px !important;
+      }
+      .list {
+        padding-left: 20px;
+        margin: 10px 0;
+      }
+      .list li {
+        padding: 5px 0;
+        color: var(--text);
+      }
+      .list li.done {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .list button {
+        margin-left: 8px;
+        padding: 4px 8px;
+        font-size: 0.82rem;
+      }
+      .hint {
+        font-size: 0.82rem !important;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 26px;
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="./">← Week 11-2 home</a>
+      <p class="eyebrow">PRACTICE / STATE / EVENTS</p>
+      <h1>State &amp; events lab</h1>
+      <p class="intro">
+        Try each control and notice how an event changes a value on the page.
+        These examples use plain JavaScript so you can focus on the same state
+        and event ideas behind interactive components.
+      </p>
+      <section class="grid" aria-label="Seven interactive exercises">
+        <article class="exercise">
+          <span class="number">01 / COUNTER</span>
+          <h2>Click counter</h2>
+          <p>Each click updates the displayed count.</p>
+          <div class="row">
+            <button
+              id="minus"
+              class="secondary"
+              type="button"
+              aria-label="Decrease count"
+            >
+              −</button
+            ><output class="count" id="count" aria-live="polite">0</output
+            ><button id="plus" type="button" aria-label="Increase count">
+              +</button
+            ><button id="countReset" class="secondary" type="button">
+              Reset
+            </button>
+          </div>
+        </article>
+        <article class="exercise">
+          <span class="number">02 / ADJUSTABLE STEP</span>
+          <h2>Step-by-step counter</h2>
+          <p>Choose an increment, then update the total.</p>
+          <div class="field">
+            <label for="step">Increment amount</label
+            ><select id="step">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="5">5</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+          <div class="row">
+            <button id="stepAdd" type="button">Add increment</button
+            ><output class="count" id="stepCount" aria-live="polite">0</output
+            ><button id="stepReset" class="secondary" type="button">
+              Reset
+            </button>
+          </div>
+        </article>
+        <article class="exercise">
+          <span class="number">03 / CONTROLLED INPUT</span>
+          <h2>Live greeting</h2>
+          <p>The output responds as you type.</p>
+          <div class="field">
+            <label for="nameInput">Your name</label
+            ><input id="nameInput" maxlength="40" placeholder="Type a name" />
+          </div>
+          <p class="output" id="greeting" aria-live="polite">Hello, visitor!</p>
+        </article>
+        <article class="exercise">
+          <span class="number">04 / INPUT FEEDBACK</span>
+          <h2>Message length</h2>
+          <p>Watch the character count update with the input value.</p>
+          <div class="field">
+            <label for="message">Short message</label
+            ><input
+              id="message"
+              maxlength="100"
+              placeholder="Write a short message"
+            />
+          </div>
+          <p class="output" id="length" aria-live="polite">
+            0 / 100 characters
+          </p>
+        </article>
+        <article class="exercise">
+          <span class="number">05 / LIST MANAGEMENT</span>
+          <h2>Quick list</h2>
+          <p>Add an item, then remove it when finished.</p>
+          <div class="row">
+            <input
+              id="itemInput"
+              aria-label="New list item"
+              placeholder="Add an item"
+            /><button id="addItem" type="button">Add</button>
+          </div>
+          <ul id="items" class="list">
+            <li>Review component props</li>
+            <li>Practice event handlers</li>
+          </ul>
+        </article>
+        <article class="exercise">
+          <span class="number">06 / TOGGLE STATE</span>
+          <h2>Study checklist</h2>
+          <p>Select a task to mark it done or undo it.</p>
+          <ul id="checklist" class="list">
+            <li>
+              <label><input type="checkbox" /> Read about components</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> Try the profile card</label>
+            </li>
+            <li>
+              <label><input type="checkbox" /> Review the quiz feedback</label>
+            </li>
+          </ul>
+        </article>
+        <article class="exercise">
+          <span class="number">07 / FORM &amp; STORAGE</span>
+          <h2>Save a study note</h2>
+          <p>Submit a note to save it in this browser using local storage.</p>
+          <form id="noteForm">
+            <div class="field">
+              <label for="note">Study note</label
+              ><input
+                id="note"
+                maxlength="120"
+                required
+                placeholder="One thing I learned today..."
+              />
+            </div>
+            <button type="submit">Save note</button
+            ><button class="secondary" id="clearNote" type="button">
+              Clear saved note
+            </button>
+          </form>
+          <p id="savedNote" class="output" aria-live="polite"></p>
+          <p class="hint">
+            The note remains in this browser until you clear it.
+          </p>
+        </article>
+      </section>
+      <footer>
+        Seven small state-and-event experiments · No data is sent to a server.
+      </footer>
+    </main>
+    <script>
+      let count = 0;
+      const countView = document.querySelector("#count");
+      function showCount() {
+        countView.textContent = count;
+      }
+      document.querySelector("#plus").addEventListener("click", () => {
+        count++;
+        showCount();
+      });
+      document.querySelector("#minus").addEventListener("click", () => {
+        count--;
+        showCount();
+      });
+      document.querySelector("#countReset").addEventListener("click", () => {
+        count = 0;
+        showCount();
+      });
+      let stepped = 0;
+      document.querySelector("#stepAdd").addEventListener("click", () => {
+        stepped += Number(document.querySelector("#step").value);
+        document.querySelector("#stepCount").textContent = stepped;
+      });
+      document.querySelector("#stepReset").addEventListener("click", () => {
+        stepped = 0;
+        document.querySelector("#stepCount").textContent = stepped;
+      });
+      document
+        .querySelector("#nameInput")
+        .addEventListener("input", (event) => {
+          const name = event.target.value.trim();
+          document.querySelector("#greeting").textContent = name
+            ? `Hello, ${name}!`
+            : "Hello, visitor!";
+        });
+      document.querySelector("#message").addEventListener("input", (event) => {
+        document.querySelector("#length").textContent =
+          `${event.target.value.length} / 100 characters`;
+      });
+      const list = document.querySelector("#items");
+      function addItem() {
+        const field = document.querySelector("#itemInput");
+        const value = field.value.trim();
+        if (!value) {
+          field.focus();
+          return;
+        }
+        const li = document.createElement("li");
+        li.append(document.createTextNode(value));
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove ${value}`);
+        remove.addEventListener("click", () => li.remove());
+        li.append(remove);
+        list.append(li);
+        field.value = "";
+        field.focus();
+      }
+      document.querySelector("#addItem").addEventListener("click", addItem);
+      document
+        .querySelector("#itemInput")
+        .addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            addItem();
+          }
+        });
+      document
+        .querySelectorAll('#checklist input[type="checkbox"]')
+        .forEach((box) =>
+          box.addEventListener("change", () =>
+            box.closest("li").classList.toggle("done", box.checked),
+          ),
+        );
+      const storageKey = "week11-2-study-note";
+      const saved = document.querySelector("#savedNote");
+      function loadNote() {
+        try {
+          const value = localStorage.getItem(storageKey);
+          saved.textContent = value
+            ? `Saved note: ${value}`
+            : "No note saved yet.";
+        } catch {
+          saved.textContent =
+            "Browser storage is unavailable in this browsing mode.";
+        }
+      }
+      document
+        .querySelector("#noteForm")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          const value = document.querySelector("#note").value.trim();
+          if (!value) return;
+          try {
+            localStorage.setItem(storageKey, value);
+            loadNote();
+          } catch {
+            saved.textContent = "Could not save this note in browser storage.";
+          }
+        });
+      document.querySelector("#clearNote").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(storageKey);
+          document.querySelector("#note").value = "";
+          loadNote();
+        } catch {
+          saved.textContent = "Could not clear browser storage.";
+        }
+      });
+      loadNote();
+    </script>
+  </body>
+</html>
