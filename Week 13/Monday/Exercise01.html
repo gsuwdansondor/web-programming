@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bio Field | Week 13 Monday</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="index.html">← Week 13-1 home</a>
+      <p class="eyebrow">EXERCISE 01 / CONTROLLED TEXTAREA</p>
+      <h1>Bio field</h1>
+      <p class="lead">
+        Write a short bio. The field stops at 200 characters and the live
+        counter highlights the final 20.
+      </p>
+      <section class="demo">
+        <div class="field">
+          <label for="bio">Your bio</label
+          ><textarea
+            class="control"
+            id="bio"
+            rows="5"
+            maxlength="200"
+            placeholder="Tell us a little about yourself…"
+            aria-describedby="count"
+          ></textarea>
+          <p class="counter" id="count" aria-live="polite">0 / 200</p>
+        </div>
+        <p class="muted">
+          The character limit is enforced in JavaScript as well as on the field.
+        </p>
+      </section>
+      <footer>Week 13 Monday · Controlled inputs</footer>
+    </main>
+    <script>
+      const MAX = 200;
+      const bio = document.querySelector("#bio");
+      const counter = document.querySelector("#count");
+      bio.addEventListener("input", () => {
+        if (bio.value.length > MAX) bio.value = bio.value.slice(0, MAX);
+        const remaining = MAX - bio.value.length;
+        counter.textContent = `${bio.value.length} / ${MAX}`;
+        counter.classList.toggle("low", remaining < 20);
+      });
+    </script>
+  </body>
+</html>
