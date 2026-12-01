@@ -7,7 +7,7 @@
     <title>Memory Match | Sondor’s coursework</title>
     <meta
       name="description"
-      content="Play Memory Match: timed challenges, relaxed practice and a local two-player duel. Match symbols, build streaks and beat your score."
+      content="Play solo, challenge someone on the same device, or invite a friend to a live online Memory Match duel."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,10 +16,13 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
     />
     <link rel="stylesheet" href="style.css?v=team-sync" />
-    <script type="module" src="game.mjs?v=team-sync"></script>
+    <script type="module" src="play.mjs?v=team-flow-1"></script>
     <link rel="stylesheet" href="validation.css" />
     <script src="validation.js" defer></script>
-    <link rel="stylesheet" href="portfolio-theme.css?v=team-sync" />
+    <link rel="stylesheet" href="portfolio-theme.css?v=team-flow-1" />
+    <link rel="stylesheet" href="rooms.css" />
+    <link rel="stylesheet" href="online.css" />
+    <link rel="stylesheet" href="play.css" />
     <script src="background.js?v=1" defer></script>
   </head>
   <body>
@@ -27,8 +30,9 @@
     <a class="skip-link" href="#main">Skip to main content</a>
     <header>
       <a href="../index.html">← Sondor’s coursework</a
-      ><a class="brand" href="#">✳ MEMORY<span>MATCH</span></a>
+      ><a class="brand" href="#home">✳ MEMORY<span>MATCH</span></a>
       <div class="header-links">
+        <a href="#play">Game modes</a><a href="#scores">Records</a>
         <a href="README.md">How it works ↗</a
         ><button id="motion-toggle" type="button" aria-pressed="false" hidden>
           Pause background
@@ -36,7 +40,7 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <section class="intro">
+      <section class="intro" id="home">
         <div>
           <p class="eyebrow">THE BRAIN'S FAVORITE PLAYGROUND</p>
           <h1>MEMORY<br /><em>MATCH.</em></h1>
@@ -44,8 +48,9 @@
             Trust your eyes. Test your memory.<br />One perfect match at a time.
           </p>
           <div class="hero-actions">
-            <a class="primary" href="#play">Play the game ↗</a
+            <a class="primary" href="#play">Play Memory Match →</a
             ><a href="#recording">Watch presentation ↓</a>
+            <a href="floodline/">Play Floodline ↗</a>
             <a href="guidance.html">Team Project Guidance</a>
           </div>
         </div>
@@ -53,51 +58,51 @@
           <span>✦</span><span>✦</span><small>FIND YOUR OTHER HALF</small>
         </div>
       </section>
-      <div class="layout" id="play">
-        <aside class="setup">
-          <span class="eyebrow">01 / SET YOUR CHALLENGE</span>
-          <h2>Your game.<br />Your rules.</h2>
-          <label
-            >Difficulty<select id="level">
-              <option value="easy">Warm-up · 6 pairs</option>
-              <option value="medium" selected>Focused · 8 pairs</option>
-              <option value="hard">Expert · 12 pairs</option>
-            </select></label
-          >
-          <label
-            >Game mode<select id="mode">
-              <option value="timed">⚡ Beat the clock</option>
-              <option value="practice">☁ No-pressure practice</option>
-              <option value="duel">⚔ Two-player duel</option>
-            </select></label
-          >
-          <button id="start" class="primary">Let's play →</button
-          ><button id="hint" disabled>◎ Peek at the board</button>
-          <p class="note">
-            Start with a 3-second preview. Settings apply when you start a new round.
-          </p>
-          <div class="tip">
-            <b>MAKE IT A STREAK</b>
-            <p>Match without missing to earn up to <strong>200 points</strong> per pair.</p>
-          </div>
-          <details>
-            <summary>The rules, in 30 seconds</summary>
-            <ul>
-              <li>Find two identical symbols.</li>
-              <li>Matches earn 100 points, plus 25 per consecutive prior match, capped at 200.</li>
-              <li>A miss resets your streak.</li>
-              <li>Peek reveals every card for a second. It costs 50 points, floored at zero.</li>
-              <li>The timed clock continues in background tabs after the preview.</li>
-              <li>
-                Duel is on one device: matching keeps your turn; missing passes it. Most pairs wins.
-              </li>
-            </ul>
+      <section id="play" class="game-screen" aria-labelledby="mode-heading" hidden>
+        <a class="back-link" href="#home">← Title screen</a>
+        <h2 id="mode-heading" tabindex="-1">Choose a mode</h2>
+        <div class="mode-grid">
+          <a href="#online" class="mode-card featured"><strong>Online duel</strong><span>Invite a friend and take turns on two devices.</span></a>
+          <a href="#timed" class="mode-card"><strong>Timed</strong><span>Find every pair before the clock runs out.</span></a>
+          <a href="#practice" class="mode-card"><strong>Practice</strong><span>Learn the board at your own pace.</span></a>
+          <a href="#duel" class="mode-card"><strong>Local duel</strong><span>Pass one device between two players.</span></a>
+          <a href="#daily" class="mode-card"><strong>Daily challenge</strong><span>One shared board. A new challenge each day.</span></a>
+        </div>
+      </section>
+      <section id="local-stage" class="game-screen" aria-labelledby="local-title" hidden>
+        <a class="back-link" href="#play">← Game modes</a>
+        <h2 id="local-title" tabindex="-1">Round setup</h2>
+        <div id="local-setup" class="setup setup-form">
+          <label for="level">Difficulty</label>
+          <select id="level">
+            <option value="easy">Warm-up · 6 pairs</option>
+            <option value="medium" selected>Focused · 8 pairs</option>
+            <option value="hard">Expert · 12 pairs</option>
+          </select>
+          <p id="challenge-label" hidden></p>
+          <p class="note" id="round-note"></p>
+          <button id="start" type="button" class="primary">Start round</button>
+          <details class="local-name"><summary>Player name on this device</summary>
+            <form id="challenge-form" novalidate>
+              <label for="player-name">Player name (2–20 characters)</label
+              ><input
+                id="player-name"
+                name="player"
+                required
+                minlength="2"
+                maxlength="20"
+                autocomplete="nickname"
+                aria-describedby="player-error"
+              />
+              <p id="player-error" class="field-error" aria-live="polite"></p>
+              <button type="submit">Save player name</button>
+              <p id="challenge-status" role="status"></p>
+            </form>
           </details>
-        </aside>
-        <section class="arena" aria-label="Memory game">
+        </div>
+        <section id="local-round" class="arena" aria-label="Memory game" hidden>
           <div class="arena-head">
-            <span class="eyebrow">02 / MAKE THE CONNECTION</span
-            ><span id="combo" class="pill">READY WHEN YOU ARE</span>
+            <span id="combo" class="pill">READY WHEN YOU ARE</span>
           </div>
           <div class="stats">
             <div><span>PAIRS</span><strong id="pairs">0 / 8</strong></div>
@@ -107,38 +112,99 @@
           </div>
           <progress id="progress" value="0" max="8" aria-label="Matched pairs"></progress>
           <p id="status" role="status">Press “Let's play” to reveal your board.</p>
-          <div id="board" class="board" role="group" aria-label="Memory cards"></div>
+          <div id="board" class="board" tabindex="-1" role="group" aria-describedby="status" aria-label="Memory cards"></div>
           <section id="result" class="result" aria-live="polite" hidden>
             <div id="result-icon" aria-hidden="true">✦</div>
             <h2 id="result-title" tabindex="-1"></h2>
             <p id="result-copy"></p>
             <button id="again" class="primary">Play another round ↗</button>
+            <button id="share-result" type="button">Copy result</button>
+            <p id="result-record"></p>
+            <a href="#scores">View personal records</a>
+            <p id="share-status" role="status"></p>
+            <textarea id="result-share" rows="4" aria-label="Result to copy" readonly hidden></textarea>
           </section>
+          <div class="round-controls"><button id="hint" type="button" disabled>Peek</button><button id="edit-setup" type="button">Round setup</button></div>
           <div class="arena-footer">
             <span>◆ Same symbol. Perfect pair.</span
             ><span>Tab + Enter to play with a keyboard</span>
           </div>
           <noscript>Enable JavaScript to play this game.</noscript>
         </section>
-      </div>
-      <section class="team-info" aria-labelledby="challenge-heading">
-        <h2 id="challenge-heading">Name your challenge</h2>
-        <p>Set a player name before your next round. Saved on this device only.</p>
-        <form id="challenge-form" novalidate>
-          <label for="player-name">Player name (2–20 characters)</label
-          ><input
-            id="player-name"
-            name="player"
-            required
-            minlength="2"
-            maxlength="20"
-            autocomplete="nickname"
-            aria-describedby="player-error"
-          />
-          <p id="player-error" class="field-error" aria-live="polite"></p>
-          <button type="submit">Save player name</button>
-          <p id="challenge-status" role="status"></p>
-        </form>
+      </section>
+      <section id="live-stage" class="game-screen" aria-labelledby="live-title" hidden>
+        <a id="live-back" class="back-link" href="#play">← Game modes</a>
+        <h2 id="live-title" tabindex="-1">Online duel</h2>
+        <p class="connection" id="connection" role="status">Connecting to live rooms…</p>
+        <div id="live-menu" class="mode-grid" hidden>
+          <a class="mode-card featured" href="#host"><strong>Create a room</strong><span>Choose the difficulty and invite a friend.</span></a>
+          <a class="mode-card" href="#join"><strong>Join a room</strong><span>Enter a six-character room code.</span></a>
+          <a id="resume-room" class="mode-card" href="#room" hidden><strong>Resume your duel</strong><span id="resume-code"></span></a>
+        </div>
+        <section class="online-panel setup-form" id="lobby" hidden>
+          <form id="room-form">
+            <label for="nickname">Nickname</label>
+            <input id="nickname" name="nickname" required maxlength="24" autocomplete="nickname" aria-describedby="nickname-note">
+            <p class="field-note" id="nickname-note">Shown to your opponent and in recent matches.</p>
+            <div id="create-room-options">
+              <label for="difficulty">Difficulty</label>
+              <select id="difficulty" name="difficulty">
+                <option value="easy">Warm-up · 6 pairs</option><option value="medium" selected>Focused · 8 pairs</option><option value="hard">Expert · 12 pairs</option>
+              </select>
+            </div>
+            <div id="join-room-options" hidden>
+              <label for="room-code">Room code</label>
+              <input id="room-code" name="code" maxlength="6" spellcheck="false" autocapitalize="characters" autocomplete="off">
+            </div>
+            <button class="primary" id="room-submit" type="submit" disabled>Connect</button>
+          </form>
+        </section>
+        <section class="online-panel" id="online-room" aria-labelledby="room-heading" hidden>
+          <div class="room-heading">
+            <h2 id="room-heading" tabindex="-1">Room <span id="active-code"></span></h2>
+          </div>
+          <div id="invite">
+            <label for="invite-link">Invite a player</label>
+            <div class="share-line">
+              <input id="invite-link" readonly>
+              <button type="button" class="secondary-button" id="copy-invite">Copy link</button>
+            </div>
+          </div>
+          <p class="round-indicator" id="round-indicator"></p>
+          <ol class="duel-score" id="duel-score" aria-label="Score"></ol>
+          <p class="turn" id="turn" role="status"></p>
+          <div id="online-board" class="online-board" aria-label="Memory cards" role="group" hidden></div>
+          <div class="rematch-bar" id="rematch-bar" hidden>
+            <button id="rematch" type="button">Ready for a rematch</button>
+            <span role="status" id="rematch-status"></span>
+          </div>
+          <section class="activity" aria-labelledby="activity-title">
+            <h3 id="activity-title">Match feed</h3>
+            <ol id="match-feed" aria-live="polite"></ol>
+          </section>
+        </section>
+    
+        <p id="room-message" class="room-message" role="status"></p>
+    
+        <details id="results" class="online-panel results"><summary>Recent online matches</summary>
+          <p id="results-status" role="status">Loading matches…</p>
+          <div class="results-table" id="results-table" hidden>
+            <table>
+              <thead><tr><th scope="col">Players</th><th scope="col">Pairs</th><th scope="col">Difficulty</th><th scope="col">Moves</th><th scope="col">Round</th></tr></thead>
+              <tbody id="result-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section id="scores" class="game-screen" aria-labelledby="scores-title" hidden>
+        <a class="back-link" href="#play">← Game modes</a>
+        <h2 id="scores-title" tabindex="-1">Personal records</h2>
+        <p>Solo clears saved on this device.</p>
+    <div id="records">
+      <section><h2>Timed</h2><div id="timed-records"><p>Clear a board in Timed to set a record.</p></div></section>
+      <section><h2>Practice</h2><div id="practice-records"><p>Clear a board in Practice to set a record.</p></div></section>
+      <section><h2>Daily challenges</h2><div id="daily-records"><p>Your last 30 daily clears will appear here.</p></div></section>
+    </div>
       </section>
       <section class="team-info" id="team" aria-labelledby="team-heading">
         <p class="eyebrow">WEB PROGRAMMING / TEAM PROJECT</p>
@@ -167,8 +233,7 @@
           </li>
         </ul>
         <p>
-          Memory Match explores JavaScript game state through timed challenges, practice, and a
-          local two-player duel.
+          Memory Match explores JavaScript game state through timed challenges, practice, and local duels, and online rooms.
         </p>
         <nav
           aria-label="Team presentation materials"

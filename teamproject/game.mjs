@@ -1,11 +1,18 @@
-import { create, flip, settle, hint, tick, beginPreview, endPreview } from './engine.mjs?v=team-sync';
+import { create, flip, settle, hint, tick, beginPreview, endPreview } from './engine.mjs?v=arcade';
+import { dailyDate, dailyRandom, saveClear, shareResult } from './arcade-data.mjs?v=1';
 const $ = (id) => document.getElementById(id);
+let mode = 'timed';
+let daily = false;
 let game,
   clock,
   reveal,
   last,
   previewEnds = 0,
-  announcedResult = false;
+  announcedResult = false,
+  feedback = '',
+  roundLevel,
+  roundDate,
+  resultText = '';
 function advance() {
   const now = performance.now();
   if (game.phase === 'preview') {
@@ -39,29 +46,17 @@ function render() {
     : preview
       ? 'MEMORIZE THE BOARD'
       : combo;
+  const turn = game.mode === 'duel'
+    ? 'Player ' + (game.player + 1) + '’s turn · P1: ' + game.scores[0] +
+      ' pairs / P2: ' + game.scores[1] + ' pairs.'
+    : '';
   const status = done
-    ? 'Round finished. Ready for another?'
+    ? 'Round finished.'
     : preview
-      ? 'Memorize the symbols… ' +
-        Math.max(1, Math.ceil((previewEnds - performance.now()) / 1000)) +
-        ' seconds'
-      : game.mode === 'duel'
-        ? 'Player ' +
-          (game.player + 1) +
-          '’s turn · P1: ' +
-          game.scores[0] +
-          ' pairs / P2: ' +
-          game.scores[1] +
-          ' pairs'
-        : game.phase === 'hint'
+      ? 'Memorize the symbols. Play starts in three seconds.'
+      : [turn, game.phase === 'hint'
           ? 'A quick peek. Make it count.'
-          : game.phase === 'mismatch'
-            ? 'Not this pair. Remember where they are.'
-            : game.streak > 1
-              ? 'Nice rhythm! Your next match can earn ' +
-                (100 + Math.min(game.streak, 4) * 25) +
-                ' points.'
-              : 'Pick two cards. Trust your memory.';
+          : feedback || 'Pick two cards.'].filter(Boolean).join(' ');
   if ($('status').textContent !== status) $('status').textContent = status;
   [...$('board').children].forEach((button, i) => {
     const card = game.cards[i],
@@ -80,12 +75,15 @@ function render() {
         : 'Reveal card ' + (i + 1),
     );
   });
+  if (game.phase === 'playing' && document.activeElement === $('board')) {
+    $('board').firstElementChild.focus();
+  }
   $('result').hidden = !done;
   if (done) {
     clearInterval(clock);
     clearTimeout(reveal);
     const accuracy = Math.round((game.pairs / Math.max(1, game.moves)) * 100);
-    let title = game.phase === 'lost' ? 'So close. Go again?' : 'You made every connection.';
+    let title = game.phase === 'lost' ? 'Time’s up.' : 'You made every connection.';
     let message =
       game.phase === 'lost'
         ? game.pairs +
@@ -96,8 +94,8 @@ function render() {
     if (game.mode === 'duel') {
       title =
         game.scores[0] === game.scores[1]
-          ? 'A perfectly matched rivalry.'
-          : 'Player ' + (game.scores[0] > game.scores[1] ? 1 : 2) + ' takes the crown.';
+          ? 'Duel tied.'
+          : 'Player ' + (game.scores[0] > game.scores[1] ? 1 : 2) + ' wins the duel.';
       message = 'Final score: ' + game.scores[0] + ' – ' + game.scores[1] + ' pairs.';
     }
     $('result-icon').textContent = game.phase === 'lost' ? '↻' : '✦';
@@ -106,6 +104,17 @@ function render() {
     // Move focus once, after the result is visible, so keyboard users reach replay.
     if (!announcedResult) {
       announcedResult = true;
+      const seconds = Math.max(0, Math.floor((performance.now() - previewEnds) / 1000));
+      const round = {
+        date: roundDate, level: roundLevel, mode: game.mode, points: game.points,
+        moves: game.moves, pairs: game.pairs, total: game.config.pairs,
+        seconds: game.mode === 'timed' ? Math.min(game.config.time, seconds) : seconds,
+        duelScore: game.mode === 'duel' ? game.scores : null,
+      };
+      const saved = game.phase === 'won' && game.mode !== 'duel' ? saveClear(round) : null;
+      $('result-record').textContent = saved === true ? 'Clear recorded on this device.' :
+        saved === false ? 'Records are unavailable in this browser.' : '';
+      resultText = shareResult(round, new URL('index.html#play', location.href).href);
       $('result-title').focus();
     }
   }
@@ -113,20 +122,48 @@ function render() {
 function choose(i) {
   advance();
   const before = game.phase;
+  const pairs = game.pairs;
+  const button = $('board').children[i];
+  const hadFocus = document.activeElement === button;
   flip(game, i);
+  if (game.pairs > pairs) {
+    feedback = 'Match! ' + game.pairs + ' of ' + game.config.pairs + ' pairs found.';
+  } else if (before === 'playing' && game.phase === 'mismatch') {
+    feedback = 'Those cards did not match.';
+  } else if (before === 'playing' && game.open.length === 1 && game.open[0] === i) {
+    feedback = 'Choose a second card.';
+  }
   if (before === 'playing' && game.phase === 'mismatch')
     reveal = setTimeout(() => {
       advance();
       settle(game);
+      feedback = 'Choose two cards.';
       render();
     }, 800);
   render();
+  if (hadFocus && button.disabled && game.phase === 'playing') {
+    const cards = [...$('board').children];
+    const nextCard = [...cards.slice(i + 1), ...cards.slice(0, i)].find((card) => !card.disabled);
+    nextCard?.focus();
+  }
 }
 function start() {
   clearInterval(clock);
   clearTimeout(reveal);
   announcedResult = false;
-  game = create($('level').value, $('mode').value);
+  feedback = '';
+  $('result-share').hidden = true;
+  $('share-status').textContent = '';
+  resultText = '';
+  $('local-setup').hidden = true;
+  $('local-round').hidden = false;
+  roundLevel = $('level').value;
+  roundDate = daily ? dailyDate() : null;
+  game = create(roundLevel, mode, roundDate ? dailyRandom(roundDate) : Math.random);
+  if (daily) {
+    game.hints = 0;
+    $('challenge-label').textContent = 'Daily Challenge · ' + roundDate + ' UTC';
+  }
   beginPreview(game);
   previewEnds = performance.now() + 3000;
   $('board').style.setProperty('--columns', game.config.columns);
@@ -141,16 +178,63 @@ function start() {
       return button;
     }),
   );
-  $('start').textContent = 'Restart round ↻';
   last = performance.now();
   clock = setInterval(() => {
     advance();
     render();
   }, 100);
   render();
+  $('board').focus();
 }
 $('start').addEventListener('click', start);
 $('again').addEventListener('click', start);
+$('share-result').addEventListener('click', async () => {
+  const text = resultText;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (resultText === text) $('share-status').textContent = 'Result copied.';
+  } catch {
+    if (resultText !== text) return;
+    $('result-share').hidden = false;
+    $('result-share').value = text;
+    $('result-share').focus();
+    $('result-share').select();
+    $('share-status').textContent = 'Copy the selected result text.';
+  }
+});
+export function stopRound() {
+  clearInterval(clock);
+  clearTimeout(reveal);
+  game = null;
+  $('local-round').hidden = true;
+  $('board').replaceChildren();
+}
+
+const titles = { timed: 'Timed', practice: 'Practice', duel: 'Local duel', daily: 'Daily challenge' };
+const instructions = {
+  timed: 'Memorize the three-second preview, then clear the board before time runs out.',
+  practice: 'Memorize the preview, then take as long as you need to find each pair.',
+  duel: 'Share one device. A match keeps your turn. A miss passes the board to the other player.',
+  daily: 'Find eight pairs in 100 seconds. Everyone plays the same board today, with no peeks.',
+};
+
+export function setupRound(choice) {
+  stopRound();
+  daily = choice === 'daily';
+  mode = daily ? 'timed' : choice;
+  $('local-title').textContent = titles[choice];
+  $('local-setup').hidden = false;
+  $('level').disabled = daily;
+  if (daily) $('level').value = 'medium';
+  $('challenge-label').hidden = !daily;
+  $('challenge-label').textContent = daily ? dailyDate() + ' UTC' : '';
+  $('round-note').textContent = instructions[choice];
+}
+
+$('edit-setup').addEventListener('click', () => {
+  setupRound(daily ? 'daily' : mode);
+  $('start').focus();
+});
 $('hint').addEventListener('click', () => {
   advance();
   if (hint(game))
@@ -167,11 +251,3 @@ document.addEventListener('visibilitychange', () => {
     render();
   }
 });
-// A static deck gives the opening screen a clear visual target without starting the timer.
-for (let i = 0; i < 16; i++) {
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.setAttribute('aria-hidden', 'true');
-  card.innerHTML = '<span class="card-inner"><span class="back">✳</span></span>';
-  $('board').append(card);
-}

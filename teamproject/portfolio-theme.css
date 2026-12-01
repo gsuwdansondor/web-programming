@@ -422,3 +422,60 @@ summary:focus-visible,
 .member-sites a > span {
   font-size: 12px;
 }
+
+#play,
+#board,
+#result-title {
+  scroll-margin-top: 16px;
+}
+
+#play:focus,
+#board:focus,
+#result-title:focus {
+  outline: 2px solid #ffabb5;
+  outline-offset: 4px;
+}
+
+.header-links {
+  flex-wrap: wrap;
+}
+
+#result-share {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  font: inherit;
+}
+
+@media (max-width: 550px) {
+  #board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #board .card {
+    min-height: 44px;
+    scroll-margin-block: 72px 12px;
+  }
+
+  .arena {
+    overflow: visible;
+  }
+
+  .arena .stats {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #151017;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .arena .stats div {
+    min-width: 0;
+    padding-inline: 4px;
+  }
+
+  .arena .stats strong {
+    font-size: clamp(19px, 5vw, 26px);
+  }
+}
