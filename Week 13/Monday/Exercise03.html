@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skill Picker | Week 13-1</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="index.html">← Week 13 Monday home</a>
+      <p class="eyebrow">EXERCISE 03 / CHECKBOX STATE</p>
+      <h1>Skill picker</h1>
+      <p class="lead">
+        Choose from six skills. A live count keeps track of your selection and
+        warns when you select more than three.
+      </p>
+      <section class="demo">
+        <p id="count" aria-live="polite"><strong>Selected: 0 / 3</strong></p>
+        <p class="error" id="warning" role="alert" hidden>
+          Please select at most 3 skills.
+        </p>
+        <fieldset class="fieldset">
+          <legend>Skills</legend>
+          <div id="skills"></div>
+        </fieldset>
+        <button type="button" class="secondary" id="clear">
+          Clear selection
+        </button>
+      </section>
+      <footer>Week 13 Monday · Checkbox inputs</footer>
+    </main>
+    <script>
+      const skills = [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Python",
+      ];
+      const root = document.querySelector("#skills");
+      const selected = new Set();
+      root.innerHTML = skills
+        .map(
+          (skill, i) =>
+            `<label class="choice"><input type="checkbox" value="${skill}" id="skill-${i}"> ${skill}</label>`,
+        )
+        .join("");
+      function render() {
+        root.querySelectorAll("input").forEach((input) => {
+          input.checked = selected.has(input.value);
+        });
+        document.querySelector("#count").innerHTML =
+          `<strong>Selected: ${selected.size} / 3</strong>`;
+        document.querySelector("#warning").hidden = selected.size <= 3;
+      }
+      root.addEventListener("change", (event) => {
+        if (event.target.type !== "checkbox") return;
+        event.target.checked
+          ? selected.add(event.target.value)
+          : selected.delete(event.target.value);
+        render();
+      });
+      document.querySelector("#clear").addEventListener("click", () => {
+        selected.clear();
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>
