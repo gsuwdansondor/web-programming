@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course Feedback | Week 13-1</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="index.html">← Week 13 Monday home</a>
+      <p class="eyebrow">HOMEWORK / COURSE FEEDBACK</p>
+      <h1>Course feedback</h1>
+      <p class="lead">
+        Share your experience. Student name, an eight-digit ID, and a rating are
+        required; topics are optional.
+      </p>
+      <section class="demo">
+        <form id="feedback" novalidate>
+          <div class="field">
+            <label for="student-name"
+              >Student name <span class="muted">*</span></label
+            ><input
+              class="control"
+              id="student-name"
+              name="name"
+              autocomplete="name"
+              aria-describedby="name-error"
+            />
+            <p class="error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="student-id"
+              >Student ID (8 digits) <span class="muted">*</span></label
+            ><input
+              class="control"
+              id="student-id"
+              name="studentId"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="8"
+              aria-describedby="studentId-error"
+            />
+            <p class="error" id="studentId-error" aria-live="polite"></p>
+          </div>
+          <fieldset class="fieldset" id="rating-group">
+            <legend>Rating <span class="muted">*</span></legend>
+            <div id="ratings"></div>
+            <p class="error" id="rating-error" aria-live="polite"></p>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend>
+              Topics covered well <span class="muted">(optional)</span>
+            </legend>
+            <div id="topics"></div>
+          </fieldset>
+          <div class="field">
+            <label for="comments">Comments</label
+            ><textarea
+              class="control"
+              id="comments"
+              name="comments"
+              rows="4"
+              maxlength="300"
+              aria-describedby="comment-count"
+            ></textarea>
+            <p class="counter" id="comment-count" aria-live="polite">0 / 300</p>
+          </div>
+          <button id="submit" type="submit" disabled>Submit feedback</button>
+        </form>
+        <div id="result" class="success" role="status" hidden></div>
+        <button id="again" type="button" class="secondary" hidden>
+          Submit another response
+        </button>
+      </section>
+      <footer>Week 13-1 · Homework</footer>
+    </main>
+    <script>
+      const ratings = [
+        { value: "5", label: "⭐⭐⭐⭐⭐" },
+        { value: "4", label: "⭐⭐⭐⭐" },
+        { value: "3", label: "⭐⭐⭐" },
+      ];
+      const topics = ["HTML", "CSS", "JavaScript", "Git", "React"];
+      document.querySelector("#ratings").innerHTML = ratings
+        .map(
+          (r) =>
+            `<label class="choice"><input type="radio" name="rating" value="${r.value}"> <span aria-label="${r.value} stars">${r.label}</span></label>`,
+        )
+        .join("");
+      document.querySelector("#topics").innerHTML = topics
+        .map(
+          (t) =>
+            `<label class="choice"><input type="checkbox" name="topic" value="${t}"> ${t}</label>`,
+        )
+        .join("");
+      const form = document.querySelector("#feedback");
+      const requiredReady = () =>
+        form.elements.name.value.trim() &&
+        /^\d{8}$/.test(form.elements.studentId.value) &&
+        form.querySelector('[name="rating"]:checked');
+      const update = () => {
+        const text = form.elements.comments;
+        document.querySelector("#comment-count").textContent =
+          `${text.value.length} / 300`;
+        document.querySelector("#submit").disabled =
+          !form.elements.name.value.trim() ||
+          !/^\d{8}$/.test(form.elements.studentId.value) ||
+          !form.querySelector('[name="rating"]:checked');
+      };
+      form.addEventListener("input", update);
+      form.addEventListener("change", update);
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const errors = {};
+        if (!String(data.get("name") || "").trim())
+          errors.name = "Student name is required.";
+        if (!/^\d{8}$/.test(String(data.get("studentId") || "")))
+          errors.studentId = "Student ID must be exactly 8 digits.";
+        if (!data.get("rating")) errors.rating = "Please choose a rating.";
+        ["name", "studentId", "rating"].forEach((key) => {
+          document.querySelector(`#${key}-error`).textContent =
+            errors[key] || "";
+        });
+        if (Object.keys(errors).length) return;
+        const result = document.querySelector("#result");
+        result.textContent = `Thank you, ${String(data.get("name")).trim()}! Feedback received. Rating: ${data.get("rating")} stars. Selected topics: ${data.getAll("topic").join(", ") || "none"}.`;
+        form.hidden = true;
+        result.hidden = false;
+        document.querySelector("#again").hidden = false;
+      });
+      document.querySelector("#again").addEventListener("click", () => {
+        form.reset();
+        form.hidden = false;
+        document.querySelector("#result").hidden = true;
+        document.querySelector("#again").hidden = true;
+        ["name", "studentId", "rating"].forEach(
+          (key) => (document.querySelector(`#${key}-error`).textContent = ""),
+        );
+        update();
+      });
+      update();
+    </script>
+  </body>
+</html>
