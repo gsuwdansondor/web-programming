@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f19" />
+    <title>Student Profile Card | Week 11-2</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f19;
+        --panel: #121b2b;
+        --line: #2a3750;
+        --text: #f8fafc;
+        --muted: #a7b3c5;
+        --blue: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 50% 20%, #12334a 0, transparent 34%),
+          var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 Inter,
+          system-ui,
+          sans-serif;
+        display: grid;
+        place-items: center;
+      }
+      .wrap {
+        width: min(720px, 100%);
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 24px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        background: rgba(18, 27, 43, 0.94);
+        border-radius: 20px;
+        padding: clamp(24px, 6vw, 48px);
+        box-shadow: 0 24px 80px #0005;
+      }
+      .tag {
+        color: var(--blue);
+        font-weight: 700;
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin: 20px 0 28px;
+      }
+      .avatar {
+        height: 92px;
+        width: 92px;
+        border-radius: 24px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #0369a1, #38bdf8);
+        font-size: 2rem;
+        font-weight: 800;
+        color: #06131d;
+      }
+      .profile h1 {
+        margin: 0;
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+        line-height: 1.15;
+      }
+      .profile p {
+        margin: 7px 0 0;
+        color: var(--muted);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0;
+      }
+      .detail {
+        padding: 14px;
+        background: #ffffff08;
+        border: 1px solid #ffffff0d;
+        border-radius: 12px;
+      }
+      dt {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      dd {
+        margin: 4px 0 0;
+        font-weight: 650;
+      }
+      footer {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      @media (max-width: 500px) {
+        .profile {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        dl {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="./">← Week 11-2 home</a>
+      <article class="card">
+        <span class="tag">COMPONENT EXERCISE / PROFILE</span>
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">OM</div>
+          <div>
+            <h1>Ganbold Suvdansondor</h1>
+            <p>Computer Engineering student</p>
+          </div>
+        </div>
+        <dl>
+          <div class="detail">
+            <dt>Student ID</dt>
+            <dd>202637631</dd>
+          </div>
+          <div class="detail">
+            <dt>Major</dt>
+            <dd>Computer Engineering</dd>
+          </div>
+          <div class="detail">
+            <dt>Component idea</dt>
+            <dd>Reusable profile card</dd>
+          </div>
+          <div class="detail"></div>
+        </dl>
+      </article>
+      <footer>
+        This profile view demonstrates how one component can receive values and
+        present them consistently.
+      </footer>
+    </main>
+  </body>
+</html>
