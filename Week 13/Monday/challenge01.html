@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registration Wizard | Week 13-1</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="index.html">← Week 13-1 home</a>
+      <p class="eyebrow">CHALLENGE / MULTI-STEP FORM</p>
+      <h1>Registration wizard</h1>
+      <p class="lead">
+        Complete three steps. Your values stay saved when you go back, and the
+        final step includes a review before submitting.
+      </p>
+      <section class="demo">
+        <div id="wizard">
+          <h2 id="step-title"></h2>
+          <p class="muted" id="step-description"></p>
+          <div
+            class="progress"
+            id="progress"
+            aria-label="Registration progress"
+          ></div>
+          <form id="step-form" novalidate>
+            <div id="step-body"></div>
+            <div class="actions">
+              <button type="button" id="previous" class="secondary">
+                Previous</button
+              ><button type="button" id="next">Next</button
+              ><button type="submit" id="submit">Complete registration</button>
+            </div>
+          </form>
+        </div>
+        <div id="done" class="success" role="status" hidden>
+          <h2>Registration complete 🎉</h2>
+          <p id="done-text"></p>
+          <button type="button" id="restart" class="secondary">
+            Start over
+          </button>
+        </div>
+        <h2 style="margin-top: 24px">Submission log</h2>
+        <pre class="log" id="log" aria-live="polite"></pre>
+      </section>
+      <footer>Week 13-1 · Multi-step registration</footer>
+    </main>
+    <script>
+      const TOTAL = 3;
+      const roles = ["Student", "TA", "Instructor"];
+      const fieldsByStep = {
+        1: ["name", "email"],
+        2: ["username", "password", "confirmPassword"],
+        3: ["role"],
+      };
+      const labels = {
+        name: "Full name",
+        email: "Email",
+        username: "Username",
+        password: "Password",
+        confirmPassword: "Confirm password",
+      };
+      let step = 1,
+        submitted = false;
+      const formData = {
+        name: "",
+        email: "",
+        username: "",
+        password: "",
+        confirmPassword: "",
+        role: "",
+        newsletter: false,
+      };
+      const touched = new Set();
+      const form = document.querySelector("#step-form");
+      function validate() {
+        const e = {};
+        if (formData.name.trim().length < 2)
+          e.name = "Name must be at least 2 characters.";
+        if (!/^\S+@\S+\.\S+$/.test(formData.email))
+          e.email = "Enter a valid email address.";
+        if (formData.username.length < 3)
+          e.username = "Username must be at least 3 characters.";
+        else if (/\s/.test(formData.username))
+          e.username = "Username cannot contain spaces.";
+        if (formData.password.length < 8)
+          e.password = "Password must be at least 8 characters.";
+        if (
+          !formData.confirmPassword ||
+          formData.confirmPassword !== formData.password
+        )
+          e.confirmPassword = "Passwords do not match.";
+        if (!formData.role) e.role = "Please choose a role.";
+        return e;
+      }
+      function makeField(name, type = "text", autocomplete = "off") {
+        return `<div class="field"><label for="${name}">${labels[name]}</label><input class="control" id="${name}" name="${name}" type="${type}" autocomplete="${autocomplete}" value="${escapeHtml(formData[name])}" aria-describedby="error-${name}"><p class="error" id="error-${name}" aria-live="polite"></p></div>`;
+      }
+      function escapeHtml(s) {
+        return String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      function drawStep() {
+        const body = document.querySelector("#step-body");
+        if (step === 1)
+          body.innerHTML =
+            makeField("name", "text", "name") +
+            makeField("email", "email", "email");
+        if (step === 2)
+          body.innerHTML =
+            makeField("username", "text", "username") +
+            makeField("password", "password", "new-password") +
+            makeField("confirmPassword", "password", "new-password");
+        if (step === 3)
+          body.innerHTML = `<fieldset class="fieldset"><legend>Choose a role</legend>${roles.map((role) => `<label class="choice"><input type="radio" name="role" value="${role}" ${formData.role === role ? "checked" : ""}> ${role}</label>`).join("")}<p class="error" id="error-role" aria-live="polite"></p></fieldset><label class="choice"><input type="checkbox" name="newsletter" ${formData.newsletter ? "checked" : ""}> Subscribe to the newsletter</label><div class="summary"><strong>Review your registration</strong><p>Name: ${escapeHtml(formData.name)}</p><p>Email: ${escapeHtml(formData.email)}</p><p>Username: ${escapeHtml(formData.username)}</p><p>Password: ${"•".repeat(formData.password.length)}</p><p>Role: ${escapeHtml(formData.role || "—")}</p><p>Newsletter: ${formData.newsletter ? "Yes" : "No"}</p></div>`;
+        document.querySelector("#step-title").textContent =
+          `Step ${step} of ${TOTAL}`;
+        document.querySelector("#step-description").textContent = [
+          "Personal information",
+          "Account setup",
+          "Preferences and review",
+        ][step - 1];
+        document.querySelector("#progress").innerHTML = Array.from(
+          { length: TOTAL },
+          (_, i) => `<span class="${i < step ? "done" : ""}"></span>`,
+        ).join("");
+        document.querySelector("#previous").hidden = step === 1;
+        document.querySelector("#next").hidden = step === TOTAL;
+        document.querySelector("#submit").hidden = step !== TOTAL;
+        updateErrors();
+      }
+      function updateErrors() {
+        const errors = validate();
+        for (const name of fieldsByStep[step]) {
+          const slot = document.querySelector(`#error-${name}`);
+          if (!slot) continue;
+          slot.textContent = touched.has(name) ? errors[name] || "" : "";
+          const input = form.elements[name];
+          if (input)
+            input.toggleAttribute(
+              "aria-invalid",
+              Boolean(touched.has(name) && errors[name]),
+            );
+        }
+        const roleError = document.querySelector("#error-role");
+        if (roleError)
+          roleError.textContent = touched.has("role") ? errors.role || "" : "";
+        const valid = fieldsByStep[step].every((name) => !errors[name]);
+        document.querySelector("#next").disabled = !valid;
+        document.querySelector("#submit").disabled = !valid;
+      }
+      form.addEventListener("input", (event) => {
+        const { name, value, type, checked } = event.target;
+        if (!(name in formData)) return;
+        formData[name] = type === "checkbox" ? checked : value;
+        touched.add(name);
+        // Password changes can invalidate confirmation; refresh current errors and review.
+        if (step === 3) drawStep();
+        else updateErrors();
+      });
+      form.addEventListener("change", (event) => {
+        const { name, value, type, checked } = event.target;
+        if (!(name in formData)) return;
+        formData[name] = type === "checkbox" ? checked : value;
+        touched.add(name);
+        if (step === 3) drawStep();
+        else updateErrors();
+      });
+      document.querySelector("#next").addEventListener("click", () => {
+        if (!document.querySelector("#next").disabled) {
+          step++;
+          drawStep();
+        }
+      });
+      document.querySelector("#previous").addEventListener("click", () => {
+        step--;
+        drawStep();
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const errors = validate();
+        if (Object.keys(errors).length) {
+          Object.keys(errors).forEach((name) => touched.add(name));
+          updateErrors();
+          return;
+        }
+        submitted = true;
+        const safe = {
+          ...formData,
+          password: "[hidden]",
+          confirmPassword: "[hidden]",
+        };
+        document.querySelector("#log").textContent = JSON.stringify(
+          safe,
+          null,
+          2,
+        );
+        document.querySelector("#wizard").hidden = true;
+        document.querySelector("#done-text").textContent =
+          `Welcome, ${formData.name}! Your submitted registration appears in the log below.`;
+        document.querySelector("#done").hidden = false;
+      });
+      document.querySelector("#restart").addEventListener("click", () => {
+        step = 1;
+        submitted = false;
+        Object.keys(formData).forEach(
+          (k) => (formData[k] = k === "newsletter" ? false : ""),
+        );
+        touched.clear();
+        document.querySelector("#log").textContent = "";
+        document.querySelector("#wizard").hidden = false;
+        document.querySelector("#done").hidden = true;
+        drawStep();
+      });
+      drawStep();
+    </script>
+  </body>
+</html>
