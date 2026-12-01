@@ -1,1 +1,59 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f8">
+  <meta name="description" content="Week 12 Friday effects and weather practice collection.">
+  <title>Week 12 Friday | Practice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--bg:#faf7f8;--card:#fff;--border:#eadff2;--header:#f6effa;--text:#240c38;--muted:#5c3778;--accent:#7e22ce;--accent2:#a21caf;--pill:#fcf9fe}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:32px 20px;background:var(--bg);background-image:radial-gradient(at 15% 0%,#f3e8ff 0,transparent 45%),radial-gradient(at 85% 5%,#fae8ff 0,transparent 45%);color:var(--text);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+    .wrap{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0 24px;border-bottom:1px solid var(--border)}a{color:var(--accent);text-decoration:none;font-weight:600}.brand{font-weight:800;letter-spacing:.08em;color:var(--text)}.brand span,.eyebrow{color:var(--accent)}nav{display:flex;gap:18px;flex-wrap:wrap}.hero{padding:54px 0 32px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:700}.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.04;letter-spacing:-.055em;margin:12px 0}.hero h1 span{background:linear-gradient(135deg,#6b21a8,#a21caf);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.intro{max-width:660px;color:var(--muted);font-size:1.08rem}.section-title{font-size:1.2rem;margin:26px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 4px 16px -4px rgba(88,28,135,.05);transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);border-color:#d8b4fe;box-shadow:0 10px 24px -6px rgba(88,28,135,.1)}.num{color:var(--accent2);font-size:.74rem;letter-spacing:.1em;font-weight:700}.card h2{margin:8px 0;font-size:1.05rem}.card p{margin:0 0 14px;color:var(--muted);font-size:.9rem}.button{display:inline-flex;border-radius:10px;padding:8px 13px;background:var(--pill);border:1px solid var(--border);color:var(--text)}.button:hover{background:linear-gradient(135deg,#6b21a8,#86198f);border-color:transparent;color:#fff;text-decoration:none}footer{border-top:1px solid var(--border);margin-top:32px;padding:20px 0;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}@media(max-width:600px){body{padding:18px 14px}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:40px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="../../">GANBOLD SUVDANSONDOR <span>/ PRACTICE</span></a>
+      <nav aria-label="Main navigation"><a href="../../">Portfolio home</a><a href="#exercises">Exercises</a><a href="#homework">Homework</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">WEB PROGRAMMING · WEEK 12</p>
+        <h1>EFFECTS &amp;<br><span>WEATHER LAB</span></h1>
+        <p class="intro">React effect lifecycle exercises and weather-app homework. These entries link to the original files in the supplied <code>murun05/web-pro</code> repository.</p>
+      </section>
+      <h2 class="section-title" id="exercises">Exercises</h2>
+      <section class="grid" aria-label="Week 12 exercises">
+        <article class="card"><span class="num">01 / LIFECYCLE</span><h2>Mount and cleanup</h2><p>Effect lifecycle and cleanup behavior.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_01_effect_mount_cleanup.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">02 / DEPENDENCIES</span><h2>Dependency patterns</h2><p>Observe effects with different dependency arrays.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_02_dependency_patterns.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">03 / FETCH</span><h2>Fetch on mount</h2><p>Load data when the component mounts.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_03_fetch_on_mount.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">04 / ASYNC</span><h2>Async effect</h2><p>Handle asynchronous work in an effect.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_04_async_effect.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">05 / CLEANUP</span><h2>Timer cleanup</h2><p>Clean up a timer when an effect ends.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_05_timer_cleanup.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">06 / ABORT</span><h2>AbortController</h2><p>Cancel requests when they are no longer needed.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_06_abort_controller.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">07 / GITHUB API</span><h2>GitHub lookup</h2><p>Look up GitHub data from a search.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_07_github_lookup.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">08 / RACE CONDITIONS</span><h2>Race condition</h2><p>Explore ordering problems in async requests.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_08_race_condition.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">09 / STORAGE</span><h2>Local storage</h2><p>Persist a preference in browser storage.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_09_local_storage.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">10 / DOCUMENT</span><h2>Document title</h2><p>Keep the document title synchronized.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_10_document_title.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">11 / EFFECT LOOP</span><h2>Infinite loop</h2><p>See how effect dependencies can trigger loops.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_11_infinite_loop.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">12 / DERIVED STATE</span><h2>Derived values</h2><p>Calculate values from existing state.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_12_derived_values.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">13 / GITHUB API</span><h2>GitHub profile</h2><p>Search and display a GitHub profile.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/exercise_13_github_profile.html">Open source file ↗</a></article>
+      </section>
+      <h2 class="section-title" id="homework">Weather homework</h2>
+      <section class="grid" aria-label="Week 12 weather homework">
+        <article class="card"><span class="num">01 / STARTER</span><h2>Weather starter</h2><p>Starter structure for the weather project.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/homework_01_weather_starter.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">02 / CITY SEARCH</span><h2>City search</h2><p>Find a location by city name.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/homework_02_city_search.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">03 / WEATHER CODES</span><h2>Weather descriptions</h2><p>Map weather codes to descriptions and icons.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/homework_03_weather_codes.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">04 / GEOLOCATION</span><h2>Geolocation</h2><p>Use the browser location to request weather.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/homework_04_geolocation.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">05 / COMPLETE PROJECT</span><h2>Weather dashboard</h2><p>Search by city or coordinates and view a forecast.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/homework_05_weather_dashboard.html">Open source file ↗</a></article>
+        <article class="card"><span class="num">INDEX</span><h2>Original effects lab index</h2><p>See the source collection's own landing page.</p><a class="button" href="https://github.com/murun05/web-pro/blob/main/week12-2/index.html">Open source file ↗</a></article>
+      </section>
+    </main>
+    <footer><span>Ganbold Suvdansondor · Week 12 Friday</span><a href="../../">Back to Web Programming ↗</a></footer>
+  </div>
+</body>
+</html>
