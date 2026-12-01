@@ -3,17 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0f19" />
+    <meta name="theme-color" content="#faf7f8" />
     <title>Student Profile Card | Week 11-2</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        color-scheme: dark;
-        --bg: #0b0f19;
-        --panel: #121b2b;
-        --line: #2a3750;
-        --text: #f8fafc;
-        --muted: #a7b3c5;
-        --blue: #38bdf8;
+        color-scheme: light;
+        --bg: #faf7f8;
+        --card: #ffffff;
+        --card-border: #eadff2;
+        --header-bg: #f6effa;
+        --text: #240c38;
+        --muted: #5c3778;
+        --accent: #7e22ce;
+        --accent-secondary: #a21caf;
+        --pill-bg: #fcf9fe;
       }
       * {
         box-sizing: border-box;
@@ -21,13 +28,14 @@
       body {
         margin: 0;
         min-height: 100vh;
-        padding: 24px;
-        background:
-          radial-gradient(circle at 50% 20%, #12334a 0, transparent 34%),
-          var(--bg);
+        padding: 32px 20px;
+        background: var(--bg);
+        background-image:
+          radial-gradient(at 15% 0%, #f3e8ff 0px, transparent 45%),
+          radial-gradient(at 85% 5%, #fae8ff 0px, transparent 45%);
         color: var(--text);
         font:
-          16px/1.6 Inter,
+          16px/1.6 "Plus Jakarta Sans",
           system-ui,
           sans-serif;
         display: grid;
@@ -37,10 +45,12 @@
         width: min(720px, 100%);
       }
       a {
-        color: var(--blue);
+        color: var(--accent);
         text-decoration: none;
+        font-weight: 600;
       }
       a:hover {
+        color: var(--accent-secondary);
         text-decoration: underline;
       }
       .back {
@@ -48,17 +58,18 @@
         margin-bottom: 24px;
       }
       .card {
-        border: 1px solid var(--line);
-        background: rgba(18, 27, 43, 0.94);
-        border-radius: 20px;
+        border: 1px solid var(--card-border);
+        background: var(--card);
+        border-radius: 26px;
         padding: clamp(24px, 6vw, 48px);
-        box-shadow: 0 24px 80px #0005;
+        box-shadow: 0 12px 32px -8px rgba(88, 28, 135, 0.08);
       }
       .tag {
-        color: var(--blue);
+        color: var(--accent);
         font-weight: 700;
         font-size: 0.78rem;
         letter-spacing: 0.14em;
+        text-transform: uppercase;
       }
       .profile {
         display: flex;
@@ -69,22 +80,25 @@
       .avatar {
         height: 92px;
         width: 92px;
-        border-radius: 24px;
+        border-radius: 22px;
         display: grid;
         place-items: center;
-        background: linear-gradient(135deg, #0369a1, #38bdf8);
+        background: linear-gradient(135deg, #6b21a8 0%, #a21caf 100%);
         font-size: 2rem;
         font-weight: 800;
-        color: #06131d;
+        color: #ffffff;
+        box-shadow: 0 10px 20px -6px rgba(162, 28, 175, 0.4);
       }
       .profile h1 {
         margin: 0;
         font-size: clamp(1.6rem, 6vw, 2.4rem);
         line-height: 1.15;
+        color: var(--text);
       }
       .profile p {
         margin: 7px 0 0;
         color: var(--muted);
+        font-weight: 500;
       }
       dl {
         display: grid;
@@ -93,25 +107,28 @@
         margin: 0;
       }
       .detail {
-        padding: 14px;
-        background: #ffffff08;
-        border: 1px solid #ffffff0d;
-        border-radius: 12px;
+        padding: 16px;
+        background: var(--pill-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
       }
       dt {
         font-size: 0.72rem;
         color: var(--muted);
         text-transform: uppercase;
         letter-spacing: 0.12em;
+        font-weight: 700;
       }
       dd {
         margin: 4px 0 0;
-        font-weight: 650;
+        font-weight: 700;
+        color: var(--text);
       }
       footer {
         margin-top: 22px;
         color: var(--muted);
         font-size: 0.88rem;
+        font-weight: 500;
       }
       @media (max-width: 500px) {
         .profile {
@@ -126,11 +143,11 @@
   </head>
   <body>
     <main class="wrap">
-      <a class="back" href="./">← Week 11-2 home</a>
+      <a class="back" href="./">← Week 11 Friday home</a>
       <article class="card">
-        <span class="tag">COMPONENT EXERCISE / PROFILE</span>
+        <span class="tag">Component Exercise / Profile</span>
         <div class="profile">
-          <div class="avatar" aria-hidden="true">OM</div>
+          <div class="avatar" aria-hidden="true">GS</div>
           <div>
             <h1>Ganbold Suvdansondor</h1>
             <p>Computer Engineering student</p>
@@ -149,7 +166,7 @@
             <dt>Component idea</dt>
             <dd>Reusable profile card</dd>
           </div>
-          <div class="detail"></div>
+          <div class="detail" style="visibility: hidden;"></div>
         </dl>
       </article>
       <footer>
