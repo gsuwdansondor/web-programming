@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf7f8" />
+    <meta name="description" content="Week 11 React practice collection." />
+    <title>Week 11-2 | React Practice Studio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #faf7f8;
+        --card: #ffffff;
+        --card-border: #eadff2;
+        --header-bg: #f6effa;
+        --text: #240c38;
+        --muted: #5c3778;
+        --accent: #7e22ce;
+        --accent-secondary: #a21caf;
+        --pill-bg: #fcf9fe;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        background-image:
+          radial-gradient(at 15% 0%, #f3e8ff 0px, transparent 45%),
+          radial-gradient(at 85% 5%, #fae8ff 0px, transparent 45%);
+        color: var(--text);
+        font:
+          16px/1.6 "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        padding: 32px 20px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: auto;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 0 24px;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--text);
+      }
+      .brand span,
+      .eyebrow {
+        color: var(--accent);
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a:hover {
+        color: var(--accent-secondary);
+        text-decoration: underline;
+      }
+      .hero {
+        padding: 62px 0 36px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .hero h1 {
+        font-size: clamp(2.4rem, 7vw, 5rem);
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+        margin: 12px 0;
+        color: var(--text);
+      }
+      .hero h1 span {
+        background: linear-gradient(135deg, #6b21a8 0%, #a21caf 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .intro {
+        max-width: 660px;
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+      .identity {
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 0.84rem;
+        letter-spacing: 0.08em;
+      }
+      .identity strong {
+        color: var(--text);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        min-height: 235px;
+        box-shadow: 0 4px 16px -4px rgba(88, 28, 135, 0.05);
+        transition:
+          transform 0.2s,
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: #d8b4fe;
+        box-shadow: 0 10px 24px -6px rgba(88, 28, 135, 0.1);
+      }
+      .num {
+        color: var(--accent-secondary);
+        font-size: 0.76rem;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+      }
+      .card h2 {
+        margin: 12px 0 6px;
+        font-size: 1.3rem;
+        color: var(--text);
+      }
+      .card p {
+        color: var(--muted);
+        margin: 0 0 20px;
+      }
+      .button {
+        margin-top: auto;
+        display: inline-flex;
+        align-self: flex-start;
+        border-radius: 12px;
+        padding: 10px 16px;
+        background: var(--pill-bg);
+        border: 1px solid var(--card-border);
+        color: var(--text);
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+      .button:hover {
+        background: linear-gradient(135deg, #6b21a8 0%, #86198f 100%);
+        border-color: transparent;
+        color: #ffffff;
+        text-decoration: none;
+        box-shadow: 0 6px 14px -3px rgba(134, 25, 143, 0.3);
+      }
+      footer {
+        border-top: 1px solid var(--card-border);
+        margin-top: 32px;
+        padding: 20px 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .note {
+        margin-top: 22px;
+        padding: 14px 16px;
+        background: var(--header-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 18px 14px;
+        }
+        .top {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .hero {
+          padding-top: 42px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./">GANBOLD SUVDANSONDOR <span>/ PRACTICE</span></a>
+        <nav aria-label="Main navigation">
+          <a href="../">Portfolio home</a><a href="#exercises">Exercises</a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero">
+          <p class="eyebrow">WEB PROGRAMMING · WEEK 11-2</p>
+          <h1>REACT<br /><span>PRACTICE STUDIO</span></h1>
+          <p class="intro">Practice</p>
+          <p class="identity">
+            <strong>GANBOLD SUVDANSONDOR</strong> &nbsp;·&nbsp; 202539440
+            &nbsp;·&nbsp; COMPUTER ENGINEERING
+          </p>
+        </section>
+        <section id="exercises" class="grid" aria-label="Practice activities">
+          <article class="card">
+            <span class="num">01 / COMPONENT PROPS</span>
+            <h2>Student profile card</h2>
+            <p>
+              See how a reusable card can display student details passed in as
+              properties.
+            </p>
+            <a class="button" href="student-card.html">Open profile card ↗</a>
+          </article>
+          <article class="card">
+            <span class="num">02 / FOUNDATIONS</span>
+            <h2>React concept check</h2>
+            <p>
+              Answer three short questions about React, components, and props,
+              with feedback after each choice.
+            </p>
+            <a class="button" href="concept-check.html"
+              >Start concept check ↗</a
+            >
+          </article>
+          <article class="card">
+            <span class="num">03 / STATE &amp; EVENTS</span>
+            <h2>Interactive exercises</h2>
+            <p>
+              Experiment with counters, controlled inputs, lists, a form, and
+              browser storage.
+            </p>
+            <a class="button" href="state-events.html">Open the lab ↗</a>
+          </article>
+        </section>
+      </main>
+      <footer>
+        <span>Ganbold Suvdansondor · Week 11 Friday</span
+        ><a href="../">Back to Web Pro ↗</a>
+      </footer>
+    </div>
+  </body>
+</html>
