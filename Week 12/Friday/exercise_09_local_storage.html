@@ -1,1 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Theme Persistence · Week 12</title><link rel="stylesheet" href="style.css"><style>html[data-theme=dark]{color-scheme:dark;--bg:#171020;--card:#241a30;--border:#493758;--header:#30213f;--text:#fff8ff;--muted:#d0badb;--pill:#30213f}html[data-theme=dark] body{background:var(--bg)}</style></head><body><main class="wrap page"><a class="back" href="./">← Week 12 Friday home</a><p class="eyebrow">EXERCISE 09 / PERSISTENCE</p><h1>Remember my theme</h1><p class="lead">Choose a theme and refresh. Your choice is saved in localStorage.</p><section class="demo"><button id="toggle">Toggle theme</button><p id="status" class="status"></p></section></main><script>const key='week12-theme';function apply(){const theme=localStorage.getItem(key)||'light';document.documentElement.dataset.theme=theme;document.querySelector('#status').textContent='Saved preference: '+theme+' · reload to test persistence'}document.querySelector('#toggle').onclick=()=>{localStorage.setItem(key,(localStorage.getItem(key)||'light')==='dark'?'light':'dark');apply()};apply();</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Theme Persistence · Week 12</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #171020;
+        --card: #241a30;
+        --border: #493758;
+        --header: #30213f;
+        --text: #fff8ff;
+        --muted: #d0badb;
+        --pill: #30213f;
+      }
+      html[data-theme="dark"] body {
+        background: var(--bg);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="./">← Week 12 Friday home</a>
+      <p class="eyebrow">EXERCISE 09 / PERSISTENCE</p>
+      <h1>Remember my theme</h1>
+      <p class="lead">
+        Choose a theme and refresh. Your choice is saved in localStorage.
+      </p>
+      <section class="demo">
+        <button id="toggle">Toggle theme</button>
+        <p id="status" class="status"></p>
+      </section>
+    </main>
+    <script>
+      const key = "week12-theme";
+      function apply() {
+        const theme = localStorage.getItem(key) || "light";
+        document.documentElement.dataset.theme = theme;
+        document.querySelector("#status").textContent =
+          "Saved preference: " + theme + " · reload to test persistence";
+      }
+      document.querySelector("#toggle").onclick = () => {
+        localStorage.setItem(
+          key,
+          (localStorage.getItem(key) || "light") === "dark" ? "light" : "dark",
+        );
+        apply();
+      };
+      apply();
+    </script>
+  </body>
+</html>
