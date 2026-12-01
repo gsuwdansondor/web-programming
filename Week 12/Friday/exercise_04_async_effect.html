@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Async Effect · Week 12</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap page"><a class="back" href="./">← Week 12 Friday home</a><p class="eyebrow">EXERCISE 04 / ASYNC</p><h1>Async effect</h1><p class="lead">The effect stays synchronous; define and invoke the async function inside it.</p><section class="demo"><button id="reload">Fetch a random post</button><div id="result" class="status" aria-live="polite">Ready.</div><pre>useEffect(() =&gt; {
+  async function load() {
+    const response = await fetch(url);
+    setData(await response.json());
+  }
+  load();
+}, []);</pre></section></main><script>const out=document.querySelector('#result');async function load(){out.textContent='Loading…';try{const id=1+Math.floor(Math.random()*10),r=await fetch('https://jsonplaceholder.typicode.com/posts/'+id);if(!r.ok)throw Error('Request failed: '+r.status);const p=await r.json();out.innerHTML=`<article class="box"><h2>${p.title}</h2><p>${p.body}</p></article>`}catch(e){out.textContent=e.message}}document.querySelector('#reload').onclick=load;load();</script></body></html>
