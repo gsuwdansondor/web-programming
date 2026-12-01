@@ -1,1 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timer Cleanup · Week 12</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap page"><a class="back" href="./">← Week 12 Friday home</a><p class="eyebrow">EXERCISE 05 / CLEANUP</p><h1>Live clock timer</h1><p class="lead">Mounting starts an interval. Unmounting clears it.</p><section class="demo"><button id="toggle">Unmount clock</button><p id="clock" class="temp"></p><div id="log" class="status"></div></section></main><script>let timer=null;const clock=document.querySelector('#clock'),log=document.querySelector('#log'),button=document.querySelector('#toggle');function tick(){clock.textContent=new Date().toLocaleTimeString()}function mount(){tick();timer=setInterval(tick,1000);button.textContent='Unmount clock';log.textContent='Interval started.'}function unmount(){clearInterval(timer);timer=null;button.textContent='Mount clock';clock.textContent='Clock stopped';log.textContent='Cleanup cleared interval.'}button.onclick=()=>timer?unmount():mount();mount();</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Timer Cleanup · Week 12</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="./">← Week 12 Friday home</a>
+      <p class="eyebrow">EXERCISE 05 / CLEANUP</p>
+      <h1>Live clock timer</h1>
+      <p class="lead">Mounting starts an interval. Unmounting clears it.</p>
+      <section class="demo">
+        <button id="toggle">Unmount clock</button>
+        <p id="clock" class="temp"></p>
+        <div id="log" class="status"></div>
+      </section>
+    </main>
+    <script>
+      let timer = null;
+      const clock = document.querySelector("#clock"),
+        log = document.querySelector("#log"),
+        button = document.querySelector("#toggle");
+      function tick() {
+        clock.textContent = new Date().toLocaleTimeString();
+      }
+      function mount() {
+        tick();
+        timer = setInterval(tick, 1000);
+        button.textContent = "Unmount clock";
+        log.textContent = "Interval started.";
+      }
+      function unmount() {
+        clearInterval(timer);
+        timer = null;
+        button.textContent = "Mount clock";
+        clock.textContent = "Clock stopped";
+        log.textContent = "Cleanup cleared interval.";
+      }
+      button.onclick = () => (timer ? unmount() : mount());
+      mount();
+    </script>
+  </body>
+</html>
