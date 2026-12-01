@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>City Search · Week 12</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="./">← Week 12 Friday home</a>
+      <p class="eyebrow">HOMEWORK 02 / GEOCODING</p>
+      <h1>Search a city</h1>
+      <p class="lead">
+        Find a place with Open-Meteo geocoding, then fetch its current weather.
+      </p>
+      <section class="demo">
+        <form id="form" class="row">
+          <input id="city" value="Seoul" placeholder="City name" /><button>
+            Search
+          </button>
+        </form>
+        <div id="result" aria-live="polite"></div>
+      </section>
+    </main>
+    <script>
+      let geo, weather;
+      const out = document.querySelector("#result");
+      document.querySelector("#form").onsubmit = async (e) => {
+        e.preventDefault();
+        geo?.abort();
+        weather?.abort();
+        geo = new AbortController();
+        out.textContent = "Finding places…";
+        try {
+          const name = document.querySelector("#city").value.trim();
+          if (!name) throw Error("Enter a city name.");
+          const r = await fetch(
+              `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=en&format=json`,
+              { signal: geo.signal },
+            ),
+            data = await r.json();
+          if (!data.results?.length) throw Error("No matching city was found.");
+          const p = data.results[0];
+          weather = new AbortController();
+          const w = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,wind_speed_10m,weather_code`,
+            { signal: weather.signal },
+          );
+          if (!w.ok) throw Error("Could not load weather.");
+          const d = await w.json();
+          out.innerHTML = `<article class="weather"><div><h2>${p.name}, ${p.country || ""}</h2><p class="temp">${d.current.temperature_2m}°C</p><p>Wind ${d.current.wind_speed_10m} km/h · code ${d.current.weather_code}</p></div></article>`;
+        } catch (err) {
+          if (err.name !== "AbortError") out.textContent = err.message;
+        }
+      };
+    </script>
+  </body>
+</html>
