@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exercise 4 | Nested Routes and Outlet</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="https://gsuwdansondor.github.io/web-programming/">← Web programming home</a>
+      <p class="eyebrow">EXERCISE 04 / NESTED ROUTES</p>
+      <h1>What is <code>&lt;Outlet /&gt;</code> for?</h1>
+      <p class="lead">
+        Outlet is the slot in a parent route's layout where React Router renders
+        the matching child route.
+      </p>
+      <section class="panel">
+        <h2>Answer</h2>
+        <p>
+          Put <code>&lt;Outlet /&gt;</code> inside the shared layout—often
+          between persistent navigation and a footer. Child pages change inside
+          that slot; the layout remains in place.
+        </p>
+        <pre><code>&lt;Route path="/dashboard" element={&lt;DashboardLayout /&gt;}&gt;
+  &lt;Route index element={&lt;Overview /&gt;} /&gt;
+  &lt;Route path="profile" element={&lt;Profile /&gt;} /&gt;
+  &lt;Route path="settings" element={&lt;Settings /&gt;} /&gt;
+&lt;/Route&gt;
+
+function DashboardLayout() {
+  return &lt;&gt;&lt;Sidebar /&gt;&lt;Outlet /&gt;&lt;Footer /&gt;&lt;/&gt;
+}</code></pre>
+      </section>
+      <h2>Live layout</h2>
+      <p>
+        Use the sidebar links. The sidebar and footer are the parent layout; the
+        highlighted outlet is the child route.
+      </p>
+      <section class="app">
+        <div class="address" id="address"></div>
+        <div class="row" style="align-items: stretch; min-height: 230px">
+          <nav
+            class="nav"
+            style="
+              align-content: flex-start;
+              flex-direction: column;
+              min-width: 145px;
+              border-right: 1px solid var(--line);
+            "
+          >
+            <span class="brand">Dashboard</span
+            ><a href="#/dashboard">Overview</a
+            ><a href="#/dashboard/profile">Profile</a
+            ><a href="#/dashboard/settings">Settings</a>
+          </nav>
+          <main class="app-main" style="flex: 1">
+            <p class="eyebrow">&lt;Outlet /&gt;</p>
+            <div id="child"></div>
+          </main>
+        </div>
+        <div class="app-footer">
+          Shared layout footer · present on every nested page
+        </div>
+      </section>
+      <footer>Week 13 Friday · Exercise 04 · React Router</footer>
+    </main>
+    <script>
+      function render() {
+        const path = location.hash.slice(1) || "/dashboard";
+        document.querySelector("#address").textContent = "admin.example" + path;
+        const child = document.querySelector("#child");
+        const routes = {
+          "/dashboard": ["Overview", "3 projects · 12 commits this week."],
+          "/dashboard/profile": [
+            "Profile",
+            "Student account and profile settings.",
+          ],
+          "/dashboard/settings": [
+            "Settings",
+            "Preferences and notification settings.",
+          ],
+        };
+        const [title, copy] = routes[path] || [
+          "Not found",
+          "Choose a dashboard route from the sidebar.",
+        ];
+        child.innerHTML = `<h2>${title}</h2><p>${copy}</p>`;
+        document
+          .querySelectorAll(".app .nav a")
+          .forEach((a) =>
+            a.classList.toggle("active", a.getAttribute("href") === `#${path}`),
+          );
+      }
+      window.addEventListener("hashchange", render);
+      render();
+    </script>
+  </body>
+</html>
