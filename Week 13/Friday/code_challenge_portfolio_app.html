@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exercise 5 | Portfolio App Challenge</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="https://gsuwdansondor.github.io/web-programming/">← Week 13 Friday home</a>
+      <p class="eyebrow">EXERCISE 05 / CODE CHALLENGE</p>
+      <h1>Portfolio app</h1>
+      <p class="lead">
+        A routed portfolio with shared navigation, project filtering, detail
+        routes, and a not-found page. This standalone demo uses the URL hash so
+        it also works on GitHub Pages.
+      </p>
+      <section class="panel">
+        <h2>Challenge checklist</h2>
+        <ul>
+          <li>Home and About pages within a shared layout</li>
+          <li>Project cards generated from a separate data array</li>
+          <li>
+            Technology filters and parameterized
+            <code>/projects/:id</code> detail pages
+          </li>
+          <li>Active navigation links and a catch-all 404 page</li>
+          <li>Responsive cards and accessible button labels</li>
+        </ul>
+      </section>
+      <h2>Working portfolio demo</h2>
+      <section class="app">
+        <div class="address" id="address"></div>
+        <nav class="nav" id="nav"></nav>
+        <main class="app-main" id="view" aria-live="polite"></main>
+        <div class="app-footer">Portfolio sample · React Router practice</div>
+      </section>
+      <h2>React Router route structure</h2>
+      <pre><code>&lt;Routes&gt;
+  &lt;Route path="/" element={&lt;Layout /&gt;}&gt;
+    &lt;Route index element={&lt;Home /&gt;} /&gt;
+    &lt;Route path="about" element={&lt;About /&gt;} /&gt;
+    &lt;Route path="projects" element={&lt;Projects /&gt;} /&gt;
+    &lt;Route path="projects/:id" element={&lt;ProjectDetail /&gt;} /&gt;
+    &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+  &lt;/Route&gt;
+&lt;/Routes&gt;</code></pre>
+      <footer>Week 13 Friday · Exercise 05 · Portfolio App</footer>
+    </main>
+    <script>
+      const projects = [
+        {
+          id: "1",
+          title: "Weather Dashboard",
+          tech: ["JavaScript", "API"],
+          text: "A responsive weather dashboard with city search and forecast details.",
+        },
+        {
+          id: "2",
+          title: "Course Catalog",
+          tech: ["HTML", "CSS"],
+          text: "A browsable course catalog with detail pages and instructor information.",
+        },
+        {
+          id: "3",
+          title: "React Router Lab",
+          tech: ["React", "Routing"],
+          text: "Practice routes, nested layouts, URL parameters, and navigation history.",
+        },
+      ];
+      let filter = "All";
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      function link(path, label, cls = "") {
+        return `<a class="${cls}" href="#${path}">${label}</a>`;
+      }
+      function render() {
+        const path = location.hash.slice(1) || "/",
+          parts = path.split("/").filter(Boolean);
+        document.querySelector("#address").textContent = "suvdansondor.dev" + path;
+        document.querySelector("#nav").innerHTML =
+          `<span class="brand">Suvdansondor · Portfolio</span>${[
+            ["/", "Home"],
+            ["/about", "About"],
+            ["/projects", "Projects"],
+          ]
+            .map(([to, label]) => link(to, label, to === path ? "active" : ""))
+            .join("")}`;
+        const view = document.querySelector("#view");
+        if (path === "/")
+          view.innerHTML =
+            '<section class="hero"><p class="eyebrow">WEB DEVELOPER · STUDENT</p><h2>Hi, I’m Suvdansondor.</h2><p class="muted">I build thoughtful, responsive web experiences while learning modern frontend development.</p>' +
+            link("/projects", "Explore projects →", "button") +
+            '</section><div class="cards"><article class="mini-card"><strong>3</strong><p class="muted">Featured projects</p></article><article class="mini-card"><strong>4</strong><p class="muted">Core technologies</p></article></div>';
+        else if (path === "/about")
+          view.innerHTML =
+            "<h2>About</h2><p>I’m a Web Programming student interested in accessible interfaces, useful tools, and learning by building.</p><h3>Skills</h3><p>HTML · CSS · JavaScript · React</p>";
+        else if (path === "/projects")
+          view.innerHTML = `<h2>Projects</h2><div class="filters">${["All", "HTML", "CSS", "JavaScript", "API", "React", "Routing"].map((t) => `<button class="${filter === t ? "active" : "secondary"}" data-filter="${t}">${t}</button>`).join("")}</div><div class="cards">${projects
+            .filter((p) => filter === "All" || p.tech.includes(filter))
+            .map(
+              (p) =>
+                `<article class="mini-card"><h3>${esc(p.title)}</h3><p class="muted">${p.tech.map(esc).join(" · ")}</p>${link("/projects/" + p.id, "View details →")}</article>`,
+            )
+            .join("")}</div>`;
+        else if (parts[0] === "projects" && parts[1]) {
+          const p = projects.find((item) => item.id === parts[1]);
+          view.innerHTML = p
+            ? `<p>${link("/projects", "← All projects")}</p><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><p class="muted">Technology: ${p.tech.map(esc).join(", ")}</p>`
+            : `<h2>Project not found</h2><p>${link("/projects", "Browse all projects")}</p>`;
+        } else
+          view.innerHTML = `<h2>404 · Page not found</h2><p>No portfolio page at <code>${esc(path)}</code>.</p>${link("/", "Return home")}`;
+        view.querySelectorAll("[data-filter]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              filter = b.dataset.filter;
+              render();
+            }),
+        );
+      }
+      window.addEventListener("hashchange", render);
+      render();
+    </script>
+  </body>
+</html>
