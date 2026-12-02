@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exercise 1 | Link vs. a href</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="index.html">← Week 13-2 home</a>
+      <p class="eyebrow">EXERCISE 01 / CLIENT-SIDE NAVIGATION</p>
+      <h1>&lt;Link&gt; vs. &lt;a href&gt;</h1>
+      <p class="lead">
+        A router link changes the current route without reloading the document.
+        A plain anchor asks the browser to load a new document.
+      </p>
+      <section class="panel">
+        <h2>React Router answer</h2>
+        <pre><code>import { Link } from 'react-router-dom'
+
+&lt;Link to="/profile"&gt;Profile (client-side)&lt;/Link&gt;
+&lt;a href="/profile"&gt;Profile (full document navigation)&lt;/a&gt;</code></pre>
+        <p>
+          Use <code>Link</code> for internal routes in a React SPA. Keep a
+          normal anchor for external sites or when a full page navigation is
+          intended.
+        </p>
+      </section>
+      <h2>Try it</h2>
+      <p>
+        Change the counter, then use each link. The router link preserves this
+        page's state; reloading the demo resets it.
+      </p>
+      <section class="app" aria-label="Navigation demonstration">
+        <div class="address mono" id="address"></div>
+        <nav class="nav">
+          <span class="brand">State demo</span
+          ><a href="#home" data-route="home">Home</a
+          ><a href="#profile" data-route="profile">Profile</a>
+        </nav>
+        <div class="app-main">
+          <p>
+            Counter: <strong id="count">0</strong>
+            <button id="increment" type="button">+1</button>
+          </p>
+          <div id="view"></div>
+          <p>
+            <a href="#profile" id="router-link">Router link → Profile</a> ·
+            <a href="?reload=1#profile">Plain anchor → reload page</a>
+          </p>
+          <p class="status" id="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+      <h2>What to notice</h2>
+      <ul>
+        <li>The address changes in both cases.</li>
+        <li>
+          The in-app link only updates the matched view, so the counter is
+          retained.
+        </li>
+        <li>
+          A full navigation creates a fresh document, so in-memory state returns
+          to its initial value.
+        </li>
+      </ul>
+      <footer>Week 13 Friday · Exercise 01 · React Router</footer>
+    </main>
+    <script>
+      let count = 0;
+      const countNode = document.querySelector("#count");
+      const view = document.querySelector("#view");
+      document.querySelector("#increment").addEventListener("click", () => {
+        countNode.textContent = String(++count);
+      });
+      function render() {
+        const route = location.hash.slice(1) || "home";
+        document.querySelector("#address").textContent =
+          "webpro.local/" + route;
+        view.innerHTML =
+          route === "profile"
+            ? "<h2>Profile</h2><p>Only this route view changed.</p>"
+            : "<h2>Home</h2><p>Try the router link to Profile.</p>";
+        document
+          .querySelectorAll("[data-route]")
+          .forEach((a) =>
+            a.classList.toggle("active", a.dataset.route === route),
+          );
+      }
+      window.addEventListener("hashchange", render);
+      document
+        .querySelector("#router-link")
+        .addEventListener(
+          "click",
+          () =>
+            (document.querySelector("#feedback").textContent =
+              "Client-side route change: document state is still here."),
+        );
+      render();
+    </script>
+  </body>
+</html>
