@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exercise 6 | Course Catalog Challenge</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="https://gsuwdansondor.github.io/web-programming/">← Web programming home</a>
+      <p class="eyebrow">EXERCISE 06 / PRACTICE CHALLENGE</p>
+      <h1>Course catalog</h1>
+      <p class="lead">
+        A small routed catalog with a home page, course list, parameterized
+        detail pages, About, and a not-found state.
+      </p>
+      <section class="panel">
+        <h2>Requirements</h2>
+        <ol>
+          <li><code>/</code> welcome page with links to courses and About</li>
+          <li><code>/courses</code> list with instructor and detail link</li>
+          <li>
+            <code>/courses/:id</code> full course information from an array
+          </li>
+          <li><code>/about</code> and a catch-all 404 route</li>
+          <li>
+            Active navigation styling using the equivalent of
+            <code>NavLink</code>
+          </li>
+        </ol>
+      </section>
+      <h2>Try the catalog</h2>
+      <section class="app">
+        <div class="address" id="address"></div>
+        <nav class="nav" id="nav"></nav>
+        <main class="app-main" id="view" aria-live="polite"></main>
+        <div class="app-footer">Gachon · Course Catalog practice</div>
+      </section>
+      <h2>Important detail</h2>
+      <pre><code>function CourseDetail() {
+  const { id } = useParams()
+  const course = courses.find((course) =&gt; course.id === Number(id))
+  if (!course) return &lt;p&gt;Course not found.&lt;/p&gt;
+  return &lt;h2&gt;{course.title}&lt;/h2&gt;
+}</code></pre>
+      <footer>Week 13 Friday · Exercise 06 · Course Catalog</footer>
+    </main>
+    <script>
+      const courses = [
+        {
+          id: 1,
+          title: "Web Programming",
+          instructor: "Dr. Toshpulatov",
+          credits: 3,
+          description:
+            "HTML, CSS, JavaScript, the DOM, APIs, and React fundamentals.",
+        },
+        {
+          id: 2,
+          title: "Database Systems",
+          instructor: "Dr. Kim",
+          credits: 3,
+          description:
+            "Relational data models, SQL, normalization, and transactions.",
+        },
+        {
+          id: 3,
+          title: "Mobile App Development",
+          instructor: "Dr. Lee",
+          credits: 2,
+          description:
+            "Mobile interface design, application structure, and device APIs.",
+        },
+        {
+          id: 4,
+          title: "Operating Systems",
+          instructor: "Dr. Park",
+          credits: 3,
+          description:
+            "Processes, scheduling, memory management, and file systems.",
+        },
+        {
+          id: 5,
+          title: "Computer Networks",
+          instructor: "Dr. Choi",
+          credits: 3,
+          description: "Internet protocols, routing, and network fundamentals.",
+        },
+      ];
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const link = (to, text) => `<a href="#${to}">${text}</a>`;
+      function render() {
+        const path = location.hash.slice(1) || "/",
+          parts = path.split("/").filter(Boolean);
+        document.querySelector("#address").textContent =
+          "courses.gachon.app" + path;
+        document.querySelector("#nav").innerHTML =
+          `<span class="brand">🎓 Course Catalog</span>${[
+            ["/", "Home"],
+            ["/courses", "Courses"],
+            ["/about", "About"],
+          ]
+            .map(
+              ([to, label]) =>
+                `<a class="${to === path || (to === "/courses" && parts[0] === "courses") ? "active" : ""}" href="#${to}">${label}</a>`,
+            )
+            .join("")}`;
+        const view = document.querySelector("#view");
+        if (path === "/")
+          view.innerHTML = `<h2>Welcome to the Course Catalog</h2><p>Find course descriptions, instructors, and credit information.</p><p>${link("/courses", "Browse courses →")} · ${link("/about", "About this app")}</p>`;
+        else if (path === "/courses")
+          view.innerHTML = `<h2>Courses (${courses.length})</h2><div class="cards">${courses.map((c) => `<article class="mini-card"><h3>${esc(c.title)}</h3><p class="muted">${esc(c.instructor)} · ${c.credits} credits</p>${link("/courses/" + c.id, "View details →")}</article>`).join("")}</div>`;
+        else if (parts[0] === "courses" && parts[1]) {
+          const c = courses.find((item) => item.id === Number(parts[1]));
+          view.innerHTML = c
+            ? `<p>${link("/courses", "← All courses")}</p><h2>${esc(c.title)}</h2><p>${esc(c.description)}</p><dl><dt>Instructor</dt><dd>${esc(c.instructor)}</dd><dt>Credits</dt><dd>${c.credits}</dd><dt>Course ID</dt><dd>${c.id}</dd></dl>`
+            : `<h2>Course not found</h2><p>${link("/courses", "Back to courses")}</p>`;
+        } else if (path === "/about")
+          view.innerHTML =
+            "<h2>About this app</h2><p>A practice project demonstrating nested routes, active links, URL parameters, and a catch-all route.</p>";
+        else
+          view.innerHTML = `<h2>404 · Not found</h2><p>There is no page at <code>${esc(path)}</code>.</p>${link("/", "Go back home")}`;
+      }
+      window.addEventListener("hashchange", render);
+      render();
+    </script>
+  </body>
+</html>
