@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exercise 3 | Redirect with replace</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap page">
+      <a class="back" href="https://gsuwdansondor.github.io/web-programming/">← Web Programming home</a>
+      <p class="eyebrow">EXERCISE 03 / NAVIGATION HISTORY</p>
+      <h1>Redirect with <code>replace</code></h1>
+      <p class="lead">
+        After a successful form submission, replace the form's history entry so
+        Back does not return the user to a completed form.
+      </p>
+      <section class="panel">
+        <h2>Answer</h2>
+        <pre><code>const navigate = useNavigate()
+
+// After a successful submit:
+navigate('/success', { replace: true })</code></pre>
+        <p>
+          <code>replace: true</code> replaces the current history entry. Without
+          it, navigation pushes a new entry onto the stack.
+        </p>
+      </section>
+      <h2>Try both behaviors</h2>
+      <p>
+        Select whether to replace, enter a name, and submit. Use the app's Back
+        control to compare the result.
+      </p>
+      <section class="app">
+        <div class="address" id="address"></div>
+        <nav class="nav">
+          <span class="brand">Signup flow</span
+          ><button class="secondary" id="back" type="button">← Back</button
+          ><button class="secondary" id="forward" type="button">
+            Forward →
+          </button>
+        </nav>
+        <div class="app-main" id="view"></div>
+      </section>
+      <p class="status" id="status" aria-live="polite"></p>
+      <footer>Week 13-2 · Exercise 03 · React Router</footer>
+    </main>
+    <script>
+      let route = "home",
+        replaceNext = true,
+        name = "";
+      const stack = ["home"];
+      let cursor = 0;
+      function go(next, replace = false) {
+        route = next;
+        if (replace) stack[cursor] = next;
+        else {
+          stack.splice(cursor + 1);
+          stack.push(next);
+          cursor++;
+        }
+        render();
+      }
+      function render() {
+        document.querySelector("#address").textContent =
+          "club.example/" + route;
+        const view = document.querySelector("#view");
+        if (route === "signup") {
+          view.innerHTML = `<h2>Sign up</h2><form id="form"><label for="name">Your name</label><input id="name" required value="${name.replaceAll("&", "&amp;").replaceAll('"', "&quot;")}"><p><label><input id="replace" type="checkbox" ${replaceNext ? "checked" : ""}> replace current history entry</label></p><button>Submit successfully</button></form>`;
+          view
+            .querySelector("#name")
+            .addEventListener("input", (e) => (name = e.target.value));
+          view
+            .querySelector("#replace")
+            .addEventListener(
+              "change",
+              (e) => (replaceNext = e.target.checked),
+            );
+          view.querySelector("form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (!name.trim()) return;
+            go("success", replaceNext);
+            document.querySelector("#status").textContent = replaceNext
+              ? "Replaced the signup entry. Back skips the form."
+              : "Pushed success onto history. Back returns to signup.";
+          });
+        } else if (route === "success")
+          view.innerHTML = `<h2 class="success">Welcome, ${name || "friend"}!</h2><p>Use Back to inspect the history behavior.</p><button id="again" class="secondary">Return to home</button>`;
+        else
+          view.innerHTML =
+            '<h2>Home</h2><p><button id="signup">Open signup form</button></p>';
+        view
+          .querySelector("#signup")
+          ?.addEventListener("click", () => go("signup"));
+        view
+          .querySelector("#again")
+          ?.addEventListener("click", () => go("home"));
+        document.querySelector("#back").disabled = cursor === 0;
+        document.querySelector("#forward").disabled =
+          cursor >= stack.length - 1;
+      }
+      document.querySelector("#back").onclick = () => {
+        if (cursor > 0) {
+          cursor--;
+          route = stack[cursor];
+          render();
+        }
+      };
+      document.querySelector("#forward").onclick = () => {
+        if (cursor < stack.length - 1) {
+          cursor++;
+          route = stack[cursor];
+          render();
+        }
+      };
+      render();
+    </script>
+  </body>
+</html>
