@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Surround Sound, a Web Programming final project for shared listening and study sessions.">
+  <title>Surround Sound | Web Programming Final Project</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10151d; color: #edf3f9; }
+    body { margin: 0; }
+    main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem; }
+    header { padding: 2rem 0; border-bottom: 1px solid #536274; }
+    h1 { font-size: clamp(2.75rem, 9vw, 5rem); line-height: 1; margin: .4em 0; }
+    h2 { margin-top: 2rem; }
+    p, li { line-height: 1.65; }
+    li { margin-block: .5rem; }
+    a { color: #a3e6db; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid #a3e6db; outline-offset: 4px; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+    .launch { background: #a3e6db; color: #10151d; font-weight: 700; padding: .6rem .9rem; border-radius: .35rem; }
+    nav a { align-self: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../index.html">Back to coursework</a>
+    <header>
+      <p>Web Programming final project</p>
+      <h1>Surround Sound</h1>
+      <p>A web music player for listening together and studying. Share a room, follow the host’s playback, and start a timed focus session.</p>
+      <nav aria-label="Project links">
+        <a class="launch" href="https://surround-sound.surround-sound.workers.dev/">Launch Surround Sound</a>
+        <a href="https://github.com/sudip09-sys/Surround_Sound">View source code</a>
+      </nav>
+    </header>
+    <section aria-labelledby="try">
+      <h2 id="try">Try it with two devices</h2>
+      <ol>
+        <li>Open the app and create a room on the host device.</li>
+        <li>Open the invite link on your second device and enable room audio.</li>
+        <li>Play or seek on the host and watch the guest follow.</li>
+        <li>Open Study Mode to choose a mood and a 25- or 50-minute session.</li>
+      </ol>
+    </section>
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">How it works</h2>
+      <p>The React player uses a Cloudflare Worker and D1 for room state and account libraries. Each device plays from the original source. Guests check the host’s playback state to keep their audio aligned.</p>
+    </section>
+  </main>
+</body>
+</html>
