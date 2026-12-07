@@ -1,0 +1,538 @@
+:root {
+  --bg: #faf8fc;
+  --card: #ffffff;
+  --card-border: #e4d5ed;
+  --text: #2b123d;
+  --muted: #59366e;
+  --accent: #7020b5;
+  --accent-hover: #57158f;
+  --pill-bg: #f1e6fa;
+}
+
+/* GENERAL */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% 5%, #f1e6fa 0, transparent 35%),
+    radial-gradient(circle at 90% 20%, #f9eafa 0, transparent 30%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+
+/* HEADER */
+
+.site-header {
+  max-width: 952px;
+  margin: 32px auto 0;
+  padding: 36px 32px;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #eee1f8, #faf1fc, #f7e8f5);
+  box-shadow: 0 8px 25px rgba(70, 25, 100, 0.07);
+}
+
+.back-link {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 12px;
+}
+
+.site-header h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.25;
+  letter-spacing: -1.5px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+
+/* INTRODUCTION */
+
+.intro {
+  padding: 35px 0 18px;
+}
+
+.intro h2 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* EXERCISES */
+
+.exercise {
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  margin: 22px 0;
+  overflow: hidden;
+  scroll-margin-top: 25px;
+  background: var(--card);
+  box-shadow: 0 5px 18px rgba(36, 12, 56, 0.05);
+}
+
+.exercise-heading {
+  background: linear-gradient(135deg, #f7effb, #fdf8fd);
+  border-bottom: 1px solid var(--card-border);
+  padding: 24px 27px;
+}
+
+.number {
+  display: block;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  margin-bottom: 7px;
+}
+
+.exercise-heading h2 {
+  font-size: 21px;
+  margin-bottom: 5px;
+  letter-spacing: -0.5px;
+}
+
+.exercise-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.content {
+  padding: 26px 27px;
+}
+
+.content h3 {
+  font-size: 16px;
+  margin: 24px 0 9px;
+}
+
+.content h3:first-child {
+  margin-top: 0;
+}
+
+.content p {
+  margin-bottom: 13px;
+}
+
+.content>p,
+.content>h3 {
+  max-width: 760px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* CODE BLOCKS */
+
+.code-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+pre {
+  background: #f8f2fb;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 19px;
+  margin: 10px 0 20px;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--text);
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+code {
+  font-family: Consolas, Monaco, monospace;
+}
+
+
+/* EXPLANATION */
+
+.explanation {
+  background: #f7effb;
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin: 20px 0;
+}
+
+.explanation strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.explanation p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+
+/* INTERACTIVE DEMOS */
+
+.demo {
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 15px;
+  background: var(--card);
+}
+
+.demo label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 13px 0;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 17px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(87, 21, 143, 0.2);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #a879ca;
+  outline-offset: 3px;
+}
+
+.button-secondary {
+  background: #fff;
+  color: var(--accent);
+  border-color: #cbb5db;
+}
+
+.button-secondary:hover {
+  background: var(--pill-bg);
+  color: var(--accent-hover);
+  border-color: #a879ca;
+}
+
+.input-group {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+
+input,
+select {
+  background: #fff;
+  color: var(--text);
+  border: 1px solid #cbb5db;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+}
+
+select {
+  width: 100%;
+  max-width: 240px;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.result {
+  background: #f8f2fb;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 15px;
+  font-size: 13px;
+  min-height: 50px;
+  overflow-wrap: anywhere;
+}
+
+.result h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.result p {
+  margin: 8px 0;
+}
+
+.code-result {
+  font-family: Consolas, Monaco, monospace;
+  white-space: pre-wrap;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* GITHUB REPOSITORIES */
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.repo-card {
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+  background: #fff;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.repo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(70, 25, 100, 0.08);
+}
+
+.repo-card a {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.repo-card a:hover {
+  text-decoration: underline;
+}
+
+.repo-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.repo-card small {
+  display: block;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.language {
+  display: inline-block;
+  background: var(--pill-bg);
+  color: var(--accent-hover);
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+
+/* ACTIVITY LOG */
+
+.activity-log {
+  background: #f8f2fb;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.activity-log p {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.activity-log p:last-child {
+  border-bottom: none;
+}
+
+.success {
+  color: #23734d;
+}
+
+.error {
+  color: #b42345;
+}
+
+
+/* REVISION */
+
+.revision {
+  padding: 28px;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  margin: 28px 0;
+  background: var(--card);
+  box-shadow: 0 5px 18px rgba(36, 12, 56, 0.05);
+}
+
+.revision h2 {
+  font-size: 22px;
+  margin: 8px 0 20px;
+}
+
+.revision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.revision-grid h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.revision-grid ul {
+  padding-left: 19px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.revision-grid li {
+  margin-bottom: 5px;
+}
+
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--card-border);
+  padding: 28px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .5px;
+}
+
+footer p {
+  margin-bottom: 4px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .site-header {
+    margin: 20px 16px 0;
+    padding: 28px 22px;
+  }
+
+  .site-header h1 {
+    font-size: 29px;
+  }
+
+  .exercise-heading,
+  .content {
+    padding: 20px;
+  }
+
+  .repo-grid,
+  .revision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group button {
+    width: 100%;
+  }
+
+  .button-group button {
+    flex: 1 1 auto;
+  }
+
+  pre {
+    font-size: 11px;
+    padding: 14px;
+  }
+}
