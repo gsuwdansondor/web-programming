@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 14 Monday | API Integration Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="#" class="back-link">← Course home</a>
+    <p class="eyebrow">WEB PROGRAMMING · WEEK 14 · SESSION 1</p>
+    <h1>API Integration Lab</h1>
+    <p class="subtitle">
+      Fetching data, asynchronous JavaScript, response handling,
+      and React useEffect cleanup — explored through practical examples.
+    </p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <h2>Exercises</h2>
+    <p>Explore each exercise, try the interactive examples, and review the solutions.</p>
+  </section>
+
+  <!-- EXERCISE 01 -->
+  <section class="exercise" id="exercise1">
+    <div class="exercise-heading">
+      <span class="number">EXERCISE 01</span>
+      <h2>Async useEffect</h2>
+      <p>Understanding why useEffect callbacks should not be async.</p>
+    </div>
+
+    <div class="content">
+      <h3>Why can't useEffect itself be async?</h3>
+      <p>
+        An async function always returns a Promise. However, React expects
+        useEffect to return either nothing or a cleanup function.
+        A Promise cannot be used as a cleanup function.
+      </p>
+
+      <div class="code-label">Incorrect approach</div>
+      <pre><code>useEffect(async () => {
+  const response = await fetch('/api/data')
+  const data = await response.json()
+  setData(data)
+}, [])</code></pre>
+
+      <div class="code-label">Correct approach</div>
+      <pre><code>useEffect(() => {
+  async function fetchData() {
+    const response = await fetch('/api/data')
+    const data = await response.json()
+    setData(data)
+  }
+
+  fetchData()
+}, [])</code></pre>
+
+      <div class="explanation">
+        <strong>Key takeaway</strong>
+        <p>
+          Define an async function inside useEffect and call it.
+          This allows React to handle the effect and its cleanup correctly.
+        </p>
+      </div>
+
+      <h3>Interactive example: Cleanup lifecycle</h3>
+      <p class="muted">
+        Simulate mounting and unmounting a component to understand cleanup.
+      </p>
+
+      <div class="demo">
+        <div class="button-group">
+          <button onclick="mountDemo()">Mount component</button>
+          <button class="button-secondary" onclick="unmountDemo()">Unmount component</button>
+        </div>
+        <div class="result" id="cleanupResult" aria-live="polite">
+          Component is currently unmounted.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXERCISE 02 -->
+  <section class="exercise" id="exercise2">
+    <div class="exercise-heading">
+      <span class="number">EXERCISE 02</span>
+      <h2>Fetching API Data</h2>
+      <p>Fetch post #1 from JSONPlaceholder and display its title or an error.</p>
+    </div>
+
+    <div class="content">
+      <h3>How does it work?</h3>
+      <p>
+        The fetch() function sends an HTTP request to an API.
+        We use async/await to wait for the response and convert it into JSON.
+      </p>
+
+      <div class="code-label">React implementation</div>
+      <pre><code>import { useState, useEffect } from 'react'
+
+function PostDetail() {
+  const [post, setPost] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadPost() {
+      try {
+        const response = await fetch(
+          'https://jsonplaceholder.typicode.com/posts/1',
+          { signal: controller.signal }
+        )
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch post')
+        }
+
+        const data = await response.json()
+        setPost(data)
+
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          setError(err.message)
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadPost()
+
+    return () => controller.abort()
+  }, [])
+
+  if (loading) return &lt;p&gt;Loading...&lt;/p&gt;
+  if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;
+
+  return &lt;h2&gt;{post.title}&lt;/h2&gt;
+}
+
+export default PostDetail</code></pre>
+
+      <h3>Try it yourself</h3>
+      <p class="muted">
+        Enter a post ID between 1 and 100 to fetch a real API response.
+      </p>
+
+      <div class="demo">
+        <label for="postId">Post ID</label>
+        <div class="input-group">
+          <input type="number" id="postId" value="1" min="1" max="100">
+          <button onclick="loadPost()">Fetch post</button>
+        </div>
+        <div class="result" id="postResult" aria-live="polite">
+          Your post will appear here.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXERCISE 03 -->
+  <section class="exercise" id="exercise3">
+    <div class="exercise-heading">
+      <span class="number">EXERCISE 03</span>
+      <h2>JSON.parse() vs response.json()</h2>
+      <p>Understanding two different ways of converting JSON data.</p>
+    </div>
+
+    <div class="content">
+      <h3>response.json()</h3>
+      <p>
+        Reads the response body from a Fetch API request and converts it
+        into a JavaScript value. It returns a Promise.
+      </p>
+
+      <pre><code>const response = await fetch('/api/data')
+const data = await response.json()</code></pre>
+
+      <h3>JSON.parse(text)</h3>
+      <p>
+        Converts an existing JSON string into a JavaScript value.
+        It works synchronously.
+      </p>
+
+      <pre><code>const text = '{"name":"John","age":25}'
+const data = JSON.parse(text)
+
+console.log(data.name)</code></pre>
+
+      <div class="explanation">
+        <strong>Main difference</strong>
+        <p>
+          response.json() reads an HTTP response body, while JSON.parse()
+          processes a JSON string that you already have.
+        </p>
+      </div>
+
+      <h3>Interactive example</h3>
+      <p class="muted">Choose a method to see the actual result.</p>
+
+      <div class="demo">
+        <div class="button-group">
+          <button onclick="tryResponseJson()">response.json()</button>
+          <button onclick="tryJsonParse()">JSON.parse()</button>
+          <button class="button-secondary" onclick="tryReadTwice()">Read response twice</button>
+        </div>
+        <div class="result code-result" id="jsonResult" aria-live="polite">
+          Select a method to see the output.
+        </div>
+      </div>
+
+      <h3>Bonus: Response cloning</h3>
+      <p>
+        A response body can only be consumed once. If you need to read
+        it twice, use response.clone().
+      </p>
+
+      <pre><code>const response = await fetch('/api/data')
+
+const copy = response.clone()
+
+const text = await response.text()
+const data = await copy.json()</code></pre>
+    </div>
+  </section>
+
+  <!-- EXERCISE 04 -->
+  <section class="exercise" id="exercise4">
+    <div class="exercise-heading">
+      <span class="number">EXERCISE 04</span>
+      <h2>HTTP Status & Content-Type</h2>
+      <p>Inspecting HTTP responses and handling different data formats.</p>
+    </div>
+
+    <div class="content">
+      <h3>Checking the response</h3>
+      <p>
+        Even when fetch() succeeds, the returned data might not be
+        what we expected. We should inspect the status code and
+        content-type header before parsing.
+      </p>
+
+      <pre><code>const response = await fetch('/api/data')
+
+console.log(response.status)
+
+const contentType =
+  response.headers.get('content-type')
+
+if (!response.ok) {
+  throw new Error(`HTTP error: ${response.status}`)
+}
+
+const data = contentType.includes('application/json')
+  ? await response.json()
+  : await response.text()</code></pre>
+
+      <div class="explanation">
+        <strong>Remember</strong>
+        <p>
+          response.ok is true for HTTP status codes from 200 to 299.
+          Content-Type tells us the format of the response.
+        </p>
+      </div>
+
+      <h3>Interactive response inspector</h3>
+      <p class="muted">
+        Test different HTTP responses and see how they are handled.
+      </p>
+
+      <div class="demo">
+        <div class="button-group">
+          <button onclick="inspectResponse('success')">HTTP 200 · JSON</button>
+          <button onclick="inspectResponse('notfound')">HTTP 404 · JSON</button>
+          <button onclick="inspectResponse('plain')">HTTP 200 · Text</button>
+        </div>
+        <div class="result code-result" id="httpResult" aria-live="polite">
+          Select a response type to inspect.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section class="exercise" id="challenge">
+    <div class="exercise-heading">
+      <span class="number">CHALLENGE</span>
+      <h2>GitHub Repository Explorer</h2>
+      <p>Fetch public GitHub repositories and filter them by programming language.</p>
+    </div>
+
+    <div class="content">
+      <h3>Search GitHub</h3>
+      <p>
+        Enter a GitHub username to retrieve their public repositories.
+      </p>
+
+      <div class="demo">
+        <label for="username">GitHub username</label>
+        <div class="input-group">
+          <input type="text" id="username" value="murun05"
+            placeholder="Enter username">
+          <button onclick="searchRepos()">Search</button>
+        </div>
+
+        <p class="muted" id="repoStatus" aria-live="polite">
+          Enter a username and search.
+        </p>
+
+        <label for="languageFilter">Filter by language</label>
+        <select id="languageFilter" onchange="filterRepos()">
+          <option value="all">All languages</option>
+        </select>
+
+        <div class="repo-grid" id="repos"></div>
+      </div>
+
+      <h3>React implementation</h3>
+      <pre><code>useEffect(() => {
+  const controller = new AbortController()
+
+  async function loadRepos() {
+    try {
+      const response = await fetch(
+        `https://api.github.com/users/${username}/repos`,
+        { signal: controller.signal }
+      )
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch repositories')
+      }
+
+      const data = await response.json()
+      setRepos(data)
+
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        setError(error.message)
+      }
+    }
+  }
+
+  loadRepos()
+
+  return () => controller.abort()
+}, [username])</code></pre>
+    </div>
+  </section>
+
+  <!-- ACTIVITY LOG -->
+  <section class="exercise" id="activity">
+    <div class="exercise-heading">
+      <span class="number">DEVELOPER TOOLS</span>
+      <h2>Activity Log</h2>
+      <p>Track the requests and actions performed in the interactive examples.</p>
+    </div>
+
+    <div class="content">
+      <div class="button-group">
+        <button class="button-secondary" onclick="clearLog()">Clear activity</button>
+      </div>
+      <div class="activity-log" id="activityLog" aria-live="polite">
+        <p>System ready. Waiting for activity...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVISION -->
+  <section class="revision">
+    <span class="number">QUICK REVISION</span>
+    <h2>Important Concepts</h2>
+
+    <div class="revision-grid">
+      <div>
+        <h3>HTTP Methods</h3>
+        <ul>
+          <li><strong>GET</strong> — Read data</li>
+          <li><strong>POST</strong> — Create data</li>
+          <li><strong>PUT</strong> — Replace data</li>
+          <li><strong>PATCH</strong> — Update part of data</li>
+          <li><strong>DELETE</strong> — Remove data</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>React & API</h3>
+        <ul>
+          <li><strong>useState</strong> — Stores state</li>
+          <li><strong>useEffect</strong> — Runs side effects</li>
+          <li><strong>fetch()</strong> — Makes API requests</li>
+          <li><strong>response.json()</strong> — Parses JSON</li>
+          <li><strong>AbortController</strong> — Cancels requests</li>
+          <li><strong>CORS</strong> — Cross-origin security</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>WEB PROGRAMMING · WEEK 14 · MONDAY</p>
+    <p>API Integration Lab</p>
+  </div>
+</footer>
+
+<script>
+
+// ACTIVITY LOG
+
+function log(message, type = '') {
+  const container = document.getElementById('activityLog')
+  const entry = document.createElement('p')
+
+  entry.className = type
+  entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`
+
+  container.prepend(entry)
+}
+
+function clearLog() {
+  document.getElementById('activityLog').innerHTML =
+    '<p>Activity cleared.</p>'
+}
+
+
+// EXERCISE 01: CLEANUP
+
+let demoTimer = null
+let demoMounted = false
+
+function mountDemo() {
+  const result = document.getElementById('cleanupResult')
+
+  if (demoMounted) {
+    log('Component is already mounted.')
+    return
+  }
+
+  demoMounted = true
+  result.textContent = 'Component mounted. Waiting for simulated request...'
+
+  log('Component mounted.')
+
+  demoTimer = setTimeout(() => {
+    if (!demoMounted) return
+
+    result.textContent = 'Request completed successfully.'
+    demoMounted = false
+    log('Simulated request completed.', 'success')
+  }, 3000)
+}
+
+function unmountDemo() {
+  const result = document.getElementById('cleanupResult')
+
+  if (!demoMounted) {
+    result.textContent = 'Component is already unmounted.'
+    return
+  }
+
+  clearTimeout(demoTimer)
+  demoMounted = false
+
+  result.textContent = 'Component unmounted. Request cancelled by cleanup.'
+
+  log('Component unmounted. Cleanup executed.', 'success')
+}
+
+
+// EXERCISE 02: FETCH POST
+
+let postController = null
+
+async function loadPost() {
+  const id = document.getElementById('postId').value
+  const result = document.getElementById('postResult')
+
+  if (!id || id < 1 || id > 100) {
+    result.textContent = 'Enter a valid post ID between 1 and 100.'
+    return
+  }
+
+  if (postController) postController.abort()
+
+  postController = new AbortController()
+  const controller = postController
+
+  result.textContent = 'Loading post...'
+  log(`Fetching post #${id}`)
+
+  try {
+    const response = await fetch(
+      `https://jsonplaceholder.typicode.com/posts/${id}`,
+      { signal: controller.signal }
+    )
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`)
+    }
+
+    const post = await response.json()
+
+    if (controller !== postController) return
+
+    result.replaceChildren()
+
+    const title = document.createElement('h3')
+    title.textContent = post.title
+
+    const body = document.createElement('p')
+    body.textContent = post.body
+
+    const label = document.createElement('small')
+    label.textContent = `Post ID: ${post.id} · User ID: ${post.userId}`
+
+    result.append(title, body, label)
+
+    log(`Post #${id} loaded successfully.`, 'success')
+
+  } catch (error) {
+    if (error.name === 'AbortError') return
+
+    result.textContent = `Error: ${error.message}`
+    log(error.message, 'error')
+  }
+}
+
+
+// EXERCISE 03: JSON
+
+async function tryResponseJson() {
+  const result = document.getElementById('jsonResult')
+  result.textContent = 'Fetching data...'
+
+  try {
+    const response = await fetch(
+      'https://jsonplaceholder.typicode.com/posts/1'
+    )
+
+    const data = await response.json()
+
+    result.textContent = JSON.stringify(data, null, 2)
+
+    log('response.json() parsed the response.', 'success')
+
+  } catch (error) {
+    result.textContent = error.message
+  }
+}
+
+function tryJsonParse() {
+  const text = '{"name":"John","age":25,"city":"Seoul"}'
+  const data = JSON.parse(text)
+
+  document.getElementById('jsonResult').textContent =
+    JSON.stringify(data, null, 2)
+
+  log('JSON.parse() converted the JSON string.', 'success')
+}
+
+async function tryReadTwice() {
+  const result = document.getElementById('jsonResult')
+
+  try {
+    const response = await fetch(
+      'https://jsonplaceholder.typicode.com/posts/1'
+    )
+
+    const first = await response.json()
+
+    try {
+      await response.json()
+    } catch (error) {
+      result.textContent =
+        'First read succeeded:\n' + first.title +
+        '\n\nSecond read failed:\n' + error.message
+
+      log('Second read failed because the body was already consumed.', 'error')
+    }
+
+  } catch (error) {
+    result.textContent = error.message
+  }
+}
+
+
+// EXERCISE 04: HTTP RESPONSE INSPECTOR
+
+async function inspectResponse(type) {
+  const result = document.getElementById('httpResult')
+
+  let response
+
+  if (type === 'success') {
+    response = new Response(
+      JSON.stringify({ message: 'Request successful', status: 200 }),
+      {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      }
+    )
+  }
+
+  if (type === 'notfound') {
+    response = new Response(
+      JSON.stringify({ message: 'Post not found' }),
+      {
+        status: 404,
+        headers: { 'Content-Type': 'application/json' }
+      }
+    )
+  }
+
+  if (type === 'plain') {
+    response = new Response(
+      'This is a plain text response.',
+      {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain' }
+      }
+    )
+  }
+
+  const contentType = response.headers.get('content-type')
+
+  try {
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`)
+    }
+
+    const data = contentType.includes('application/json')
+      ? await response.json()
+      : await response.text()
+
+    result.textContent =
+      `Status: ${response.status}\n` +
+      `Content-Type: ${contentType}\n` +
+      `response.ok: ${response.ok}\n\n` +
+      `Response data:\n` +
+      (typeof data === 'string'
+        ? data
+        : JSON.stringify(data, null, 2))
+
+    log(`HTTP ${response.status} response inspected.`, 'success')
+
+  } catch (error) {
+    result.textContent =
+      `Status: ${response.status}\n` +
+      `Content-Type: ${contentType}\n` +
+      `response.ok: ${response.ok}\n\n` +
+      `Error: ${error.message}`
+
+    log(error.message, 'error')
+  }
+}
+
+
+// CHALLENGE: GITHUB EXPLORER
+
+let allRepos = []
+let repoController = null
+
+async function searchRepos() {
+  const username = document.getElementById('username').value.trim()
+  const status = document.getElementById('repoStatus')
+  const container = document.getElementById('repos')
+  const filter = document.getElementById('languageFilter')
+
+  if (!username) {
+    status.textContent = 'Please enter a GitHub username.'
+    return
+  }
+
+  if (repoController) repoController.abort()
+
+  repoController = new AbortController()
+  const controller = repoController
+
+  status.textContent = 'Loading repositories...'
+  container.replaceChildren()
+
+  filter.innerHTML = '<option value="all">All languages</option>'
+
+  log(`Searching GitHub repositories for ${username}.`)
+
+  try {
+    const response = await fetch(
+      `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=10&sort=updated`,
+      { signal: controller.signal }
+    )
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`)
+    }
+
+    const data = await response.json()
+
+    if (controller !== repoController) return
+
+    allRepos = data
+
+    const languages = [...new Set(
+      data.map(repo => repo.language).filter(Boolean)
+    )].sort()
+
+    languages.forEach(language => {
+      const option = document.createElement('option')
+      option.value = language
+      option.textContent = language
+      filter.appendChild(option)
+    })
+
+    status.textContent = `${data.length} repositories found.`
+
+    displayRepos(data)
+
+    log(`Loaded ${data.length} repositories.`, 'success')
+
+  } catch (error) {
+    if (error.name === 'AbortError') return
+
+    status.textContent = `Error: ${error.message}`
+    log(error.message, 'error')
+  }
+}
+
+function displayRepos(repos) {
+  const container = document.getElementById('repos')
+  container.replaceChildren()
+
+  if (repos.length === 0) {
+    container.textContent = 'No repositories found.'
+    return
+  }
+
+  repos.forEach(repo => {
+    const card = document.createElement('article')
+    card.className = 'repo-card'
+
+    const link = document.createElement('a')
+    link.href = repo.html_url
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = repo.name
+
+    const description = document.createElement('p')
+    description.textContent =
+      repo.description || 'No description available.'
+
+    const language = document.createElement('span')
+    language.className = 'language'
+    language.textContent = repo.language || 'No language specified'
+
+    const stars = document.createElement('small')
+    stars.textContent = `★ ${repo.stargazers_count} stars`
+
+    card.append(link, description, language, stars)
+    container.appendChild(card)
+  })
+}
+
+function filterRepos() {
+  const selected = document.getElementById('languageFilter').value
+
+  const filtered = selected === 'all'
+    ? allRepos
+    : allRepos.filter(repo => repo.language === selected)
+
+  displayRepos(filtered)
+
+  log(`Filtered repositories: ${selected}`)
+}
+
+</script>
+
+</body>
+</html>
