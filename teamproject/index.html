@@ -9,7 +9,6 @@
       name="description"
       content="Play solo, challenge someone on the same device, or invite a friend to a live online Memory Match duel."
     />
-    <!-- Inline critical above-the-fold styles & anti-CLS guard for faster FCP -->
     <style>
       html, body { background: #09090c; color: #f4f4f6; margin: 0; font-family: system-ui, -apple-system, sans-serif; }
       #embers { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
@@ -19,7 +18,6 @@
       h1 { margin: 0; font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }
     </style>
 
-    <!-- Non-blocking Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -35,11 +33,9 @@
       />
     </noscript>
 
-    <!-- Main stylesheets -->
     <link rel="stylesheet" href="style.css?v=team-sync" />
     <link rel="stylesheet" href="portfolio-theme.css?v=team-flow-1" />
 
-    <!-- Deferred stylesheets for hidden game/room views -->
     <link rel="stylesheet" href="validation.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="rooms.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="online.css" media="print" onload="this.media='all'" />
@@ -51,7 +47,6 @@
       <link rel="stylesheet" href="play.css" />
     </noscript>
 
-    <!-- Deferred scripts -->
     <script type="module" src="play.mjs?v=team-flow-1"></script>
     <script src="validation.js" defer></script>
     <script src="background.js?v=1" defer></script>
