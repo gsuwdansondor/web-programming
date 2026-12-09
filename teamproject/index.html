@@ -9,20 +9,51 @@
       name="description"
       content="Play solo, challenge someone on the same device, or invite a friend to a live online Memory Match duel."
     />
+    <!-- Critical CSS preloads & inline anti-CLS guard -->
+    <link rel="preload" href="style.css?v=team-sync" as="style" />
+    <link rel="preload" href="portfolio-theme.css?v=team-flow-1" as="style" />
+    <link rel="modulepreload" href="play.mjs?v=team-flow-1" />
+    <style>
+      #embers { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+      header { min-height: 56px; }
+      .intro { min-height: 60vh; }
+    </style>
+
+    <!-- Non-blocking Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+      />
+    </noscript>
+
+    <!-- Critical above-the-fold styles -->
     <link rel="stylesheet" href="style.css?v=team-sync" />
-    <script type="module" src="play.mjs?v=team-flow-1"></script>
-    <link rel="stylesheet" href="validation.css" />
-    <script src="validation.js" defer></script>
     <link rel="stylesheet" href="portfolio-theme.css?v=team-flow-1" />
-    <link rel="stylesheet" href="rooms.css" />
-    <link rel="stylesheet" href="online.css" />
-    <link rel="stylesheet" href="play.css" />
+
+    <!-- Deferred stylesheets for hidden game/room views -->
+    <link rel="stylesheet" href="validation.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="rooms.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="online.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="play.css" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="validation.css" />
+      <link rel="stylesheet" href="rooms.css" />
+      <link rel="stylesheet" href="online.css" />
+      <link rel="stylesheet" href="play.css" />
+    </noscript>
+
+    <!-- Deferred scripts -->
+    <script type="module" src="play.mjs?v=team-flow-1"></script>
+    <script src="validation.js" defer></script>
     <script src="background.js?v=1" defer></script>
   </head>
   <body>
