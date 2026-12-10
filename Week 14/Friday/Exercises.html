@@ -218,10 +218,15 @@
       <!-- 1. Server & CORS -->
       <section class="card">
         <h2 class="card-title">1. Render Server Health &amp; CORS</h2>
-        <p class="hint">Paste your Render URL (or http://localhost:3000) and verify health + CORS headers.</p>
+        <p class="hint">Connected to your Render API below. Click Check Health or Test CORS to verify.</p>
 
         <label for="apiUrl">API Base URL</label>
-        <input type="url" id="apiUrl" value="http://localhost:3000" placeholder="https://your-service.onrender.com" />
+        <input
+          type="url"
+          id="apiUrl"
+          value="https://web-programming-0iwq.onrender.com"
+          placeholder="https://your-service.onrender.com"
+        />
 
         <div class="status-row" aria-live="polite">
           <span id="statusDot" class="dot"></span>
@@ -332,7 +337,7 @@
       if (window.location.protocol === 'https:' && url.startsWith('http://')) {
         notes.push('Mixed content: HTTPS pages block HTTP API calls. Use an https:// URL.');
       }
-      notes.push('Check that the Express server is running and ALLOWED_ORIGINS permits this page origin.');
+      notes.push('Check that the Render service is awake (free instances can take 30-60s on first load) and ALLOWED_ORIGINS permits this page origin.');
       return `Fetch failed (${err.message})\nURL: ${url}\n- ${notes.join('\n- ')}`;
     }
 
