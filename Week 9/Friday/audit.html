@@ -286,6 +286,74 @@
         <img src="hundo.png" alt="Lighthouse Accessibility audit showing score of 100">
       </div>
     </section>
+
+    <!-- PERFORMANCE OPTIMISATION -->
+    <section>
+      <span class="eyebrow">04 / PERFORMANCE OPTIMISATION</span>
+      <h2>Performance Optimisation</h2>
+      <div class="score-badge score-before">Before Optimisation: Performance 92 / 100</div>
+      <div class="score-badge score-after">Renewed Performance Score: 99 / 100</div>
+      <p>Our initial Lighthouse audit recorded a Performance score of <strong>92 / 100</strong> alongside Accessibility (<strong>100</strong>), Best Practices (<strong>96</strong>), and SEO (<strong>100</strong>), flagging render-blocking requests (estimated savings of <strong>1,050 ms</strong>), layout shift culprits, forced reflows, network dependency tree chains, and cache lifetimes (estimated savings of <strong>22 KiB</strong>)[cite: 7, 8]. After applying our performance optimisations to <code>index.html</code> and re-running Lighthouse, the Performance score rose to <strong>99 / 100</strong> while keeping Accessibility at <strong>100</strong>, Best Practices at <strong>96</strong>, and SEO at <strong>100</strong>[cite: 6].</p>
+
+      <h3>What We Changed to Accomplish 99 / 100</h3>
+      <p>In <code>index.html</code>, we updated how stylesheets, fonts, critical layout rules, and module assets load:</p>
+      <ul>
+        <li><strong>Deferred Non-Critical Stylesheets:</strong> Changed <code>validation.css</code>, <code>rooms.css</code>, <code>online.css</code>, and <code>play.css</code> to load asynchronously with <code>media="print" onload="this.media='all'"</code> (plus <code>&lt;noscript&gt;</code> fallbacks) so stylesheets for hidden game and room views do not block initial rendering.</li>
+        <li><strong>Loaded Google Fonts Non-Blockingly:</strong> Added <code>media="print" onload="this.media='all'"</code> (and a <code>&lt;noscript&gt;</code> fallback) to the Google Fonts stylesheet so external font CSS does not delay first paint.</li>
+        <li><strong>Inlined Critical Above-the-Fold Styles &amp; Anti-CLS Rules:</strong> Added a small inline <code>&lt;style&gt;</code> block in <code>&lt;head&gt;</code> defining base dark background/text colors, fixed full-viewport positioning and <code>pointer-events: none</code> for <code>#embers</code>, minimum heights for <code>header</code> and <code>.intro</code>, and responsive <code>h1</code> sizing to speed up first paint and reduce layout shifts.</li>
+        <li><strong>Preloaded Critical Assets &amp; Module Entry Point:</strong> Added <code>&lt;link rel="preload" as="style"&gt;</code> for <code>style.css?v=team-sync</code> and <code>portfolio-theme.css?v=team-flow-1</code>, along with <code>&lt;link rel="modulepreload" href="play.mjs?v=team-flow-1"&gt;</code>, to flatten network dependency chains.</li>
+      </ul>
+
+      <h3>Code Changes in <code>index.html</code></h3>
+      <div class="code-grid">
+        <div>
+          <div class="code-title">Before</div>
+          <div class="code-box"><pre>&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?..." /&gt;
+&lt;link rel="stylesheet" href="style.css?v=team-sync" /&gt;
+&lt;script type="module" src="play.mjs?v=team-flow-1"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="validation.css" /&gt;
+&lt;link rel="stylesheet" href="rooms.css" /&gt;
+&lt;link rel="stylesheet" href="online.css" /&gt;
+&lt;link rel="stylesheet" href="play.css" /&gt;</pre></div>
+        </div>
+        <div>
+          <div class="code-title">After</div>
+          <div class="code-box"><pre>&lt;link rel="preload" href="style.css?v=team-sync" as="style" /&gt;
+&lt;link rel="preload" href="portfolio-theme.css?v=team-flow-1" as="style" /&gt;
+&lt;link rel="modulepreload" href="play.mjs?v=team-flow-1" /&gt;
+&lt;style&gt;
+  html, body { background: #09090c; color: #f4f4f6; margin: 0; font-family: system-ui, -apple-system, sans-serif; }
+  #embers { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  header { position: relative; z-index: 1; min-height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  main { position: relative; z-index: 1; }
+  .intro { min-height: 60vh; }
+  h1 { margin: 0; font-size: clamp(3rem, 8vw, 6rem); line-height: 0.95; }
+&lt;/style&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?..." media="print" onload="this.media='all'" /&gt;
+&lt;link rel="stylesheet" href="style.css?v=team-sync" /&gt;
+&lt;link rel="stylesheet" href="portfolio-theme.css?v=team-flow-1" /&gt;
+&lt;link rel="stylesheet" href="validation.css" media="print" onload="this.media='all'" /&gt;
+&lt;link rel="stylesheet" href="rooms.css" media="print" onload="this.media='all'" /&gt;
+&lt;link rel="stylesheet" href="online.css" media="print" onload="this.media='all'" /&gt;
+&lt;link rel="stylesheet" href="play.css" media="print" onload="this.media='all'" /&gt;</pre></div>
+        </div>
+      </div>
+
+      <div class="screenshot-box">
+        <p class="code-title">Before Optimisation Screenshot (Performance: 92 / 100)</p>
+        <img src="perf-before-92.png" alt="Lighthouse Performance audit showing score of 92 before optimisation">
+      </div>
+
+      <div class="screenshot-box">
+        <p class="code-title">Initial Performance Insights Screenshot</p>
+        <img src="perf-insights-before.png" alt="Lighthouse Performance insights showing render-blocking requests, layout shift culprits, forced reflow, network dependency tree, and cache lifetimes">
+      </div>
+
+      <div class="screenshot-box">
+        <p class="code-title">Performance Optimisation Screenshot (Score: 99 / 100)</p>
+        <img src="perf-99.png" alt="Lighthouse Performance audit showing score of 99">
+      </div>
+    </section>
   </main>
 
 </body>
